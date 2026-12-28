@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StrongHer 7-day home plan</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Outfit:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#1c1b4b;font:18px/1.55 Outfit,system-ui,sans-serif}
+header{background:#ff9d8a;padding:clamp(28px,6vw,64px) max(5vw,18px)}main,footer{padding:32px max(5vw,18px)}.in{max-width:820px;margin:auto}
+h1{font:400 clamp(30px,6vw,50px)/1.12 "Dela Gothic One",Impact,sans-serif;margin:0 0 14px}h2{font-size:24px;margin:0}p{margin:0 0 14px;max-width:60ch}
+.bar{height:16px;background:#fff;border-radius:9px;overflow:hidden;margin-top:18px}.bar i{display:block;height:100%;width:0;background:#2340d9;transition:width .3s}
+details{border-top:2px solid #1c1b4b;padding:16px 0}summary{cursor:pointer;display:flex;gap:14px;align-items:center;min-height:44px}summary span{margin-left:auto;font-size:16px}ul{padding-left:22px;margin:12px 0}li{margin-bottom:8px}
+button,.btn{font:600 17px Outfit,sans-serif;min-height:48px;padding:11px 22px;border:0;border-radius:24px;background:#2340d9;color:#fff;cursor:pointer;text-decoration:none;display:inline-block;margin:0 8px 8px 0}button.done{background:#ffd23f;color:#1c1b4b}:focus-visible{outline:3px solid #1c1b4b;outline-offset:3px}
+#timer{position:sticky;bottom:0;background:#1c1b4b;color:#fff;padding:14px max(5vw,18px)}#timer .in{display:flex;flex-wrap:wrap;align-items:center;gap:14px}#clock{font:400 34px "Dela Gothic One",Impact,sans-serif;min-width:100px;font-variant-numeric:tabular-nums}#timer button{margin:0;background:#ffd23f;color:#1c1b4b}#say{flex:1;min-width:150px}
+.safe{background:#ffe7a0;padding:18px 20px;border-radius:16px}@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style></head><body>
+<header><div class="in"><h1>Your seven days start here.</h1><p>About ten minutes each. Wear anything. Your ticks are saved on this device, so you can close the page and come back.</p><b id="count"></b><div class="bar"><i id="fill"></i></div></div></header>
+<main><div class="in"><p class="safe"><b>Before you start:</b> check with your doctor first if you're pregnant, gave birth recently, are injured or have a health condition. Stop if something hurts or you feel dizzy.</p><div id="days"></div><p style="margin-top:28px">Finished, or stuck on day two? Both are good reasons to talk.</p><a class="btn" href="strongher-funnel.html#book">Book a free call</a></div></main>
+<section id="timer" aria-label="Workout timer"><div class="in"><span id="clock">10:00</span><button type="button" id="go">Start timer</button><span id="say" role="status">40 seconds of moving, 20 seconds of rest.</span></div></section>
+<footer style="background:#1c1b4b;color:#fff;font-size:15px"><div class="in">Sample plan for a made-up program, built by Raf Inocentes. General exercise ideas, not medical advice. <a href="index.html#work" style="color:inherit">Back to my portfolio</a></div></footer>
+<script>
+{
+// Change the plan here. Each day is [title, list of moves].
+const DAYS = [
+  ['Wake up your legs', ['Sit down to a chair and stand up again, 10 times', 'Push-ups with your hands on the wall, 8 times', 'Hold a plank on your knees or toes, up to 20 seconds', 'Rest, then go again until the timer ends']],
+  ['Walk it out', ['Walk for ten minutes, any speed', 'Stairs, hallway or street all count', 'Bring whoever is awake']],
+  ['Hips on the mat', ['Lie down, bend your knees and lift your hips, 12 times', 'Lie on your side and lift the top leg, 10 each side', 'On hands and knees, reach opposite arm and leg, 6 each side']],
+  ['Rest, properly', ['Roll your shoulders for a minute', 'Stretch the back of each leg, 30 seconds each', 'Go to bed a little earlier if the house lets you']],
+  ['Arms and back', ['Pull a full water bottle up to your ribs, 10 each arm', 'Press it over your head, 8 each arm', 'Wall push-ups, 10 times']],
+  ['Day one, one more round', ['The same moves as day 1', 'Notice what feels easier', 'Add one round only if you want to']],
+  ['Your choice', ['Pick the day you liked most', 'Do it again', 'Put your next three workouts in your calendar']]
+];
+const $ = id => document.getElementById(id), KEY = 'strongher-plan';
+let done = [];
+try { done = JSON.parse(localStorage.getItem(KEY)) || []; } catch {}
+if (!Array.isArray(done)) done = [];
+
+function draw() {
+  const next = DAYS.findIndex((d, i) => !done.includes(i));
+  $('days').innerHTML = DAYS.map(([title, moves], i) => '<details' + (i === next ? ' open' : '') + '><summary><h2>Day ' + (i + 1) + ': ' + title + '</h2><span>' + (done.includes(i) ? 'Done' : '') + '</span></summary><ul>' + moves.map(m => '<li>' + m + '</li>').join('') + '</ul><button type="button" data-day="' + i + '"' + (done.includes(i) ? ' class="done"' : '') + '>' + (done.includes(i) ? 'Undo' : 'I did day ' + (i + 1)) + '</button></details>').join('');
+  $('count').textContent = done.length === 7 ? 'All seven days. Look at you.' : done.length + ' of 7 days done';
+  $('fill').style.width = done.length / 7 * 100 + '%';
+}
+$('days').onclick = e => {
+  const b = e.target.closest('[data-day]'); if (!b) return;
+  const day = Number(b.dataset.day);
+  done = done.includes(day) ? done.filter(d => d !== day) : [...done, day];
+  try { localStorage.setItem(KEY, JSON.stringify(done)); } catch {}
+  draw();
+};
+
+// Compare real clock times, so the timer stays right even if the phone slows the page down
+let ends = 0, left = 600, tick = 0;
+function show() {
+  if (ends) left = Math.max(0, Math.round((ends - Date.now()) / 1000));
+  $('clock').textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
+  const word = left === 0 ? 'Time. You are finished.' : (600 - left) % 60 < 40 ? 'Move' : 'Rest';
+  if (ends && $('say').textContent !== word) $('say').textContent = word;
+  if (left === 0) { clearInterval(tick); ends = 0; $('go').textContent = 'Start again'; }
+}
+$('go').onclick = () => {
+  if (ends) { show(); ends = 0; clearInterval(tick); $('go').textContent = 'Carry on'; $('say').textContent = 'Paused'; return; }
+  if (left === 0) left = 600;
+  ends = Date.now() + left * 1000; clearInterval(tick); tick = setInterval(show, 250); $('go').textContent = 'Pause'; show();
+};
+draw();
+}
+</script></body></html>
