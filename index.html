@@ -191,6 +191,9 @@ h3{font-size:20px;font-weight:700;letter-spacing:-.01em}
 .m-dent .r b{grid-column:1/-1;font-size:10px;color:#0E3A52;font-family:var(--f-body)}
 .m-dent .r span{height:18px;border-radius:4px;background:#E6F0F6}
 .m-dent .r span.on{background:#1F8FBF}
+.m-pic{height:calc(100% - 22px);display:flex;flex-direction:column;justify-content:space-between;gap:8px;overflow:hidden}
+.m-pic h4{margin:0;padding:16px 16px 0;font-size:17px;line-height:1.2;color:inherit;font-family:var(--f-display)}
+.m-pic svg{display:block;width:100%;height:62%;flex:none}
 .m-real{height:calc(100% - 22px);background:#10202B;padding:14px;display:grid;grid-template-rows:auto 1fr;gap:10px}
 .m-real h4{color:#fff;font-size:15px;font-family:var(--f-display)}
 .m-real .row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -598,6 +601,22 @@ h2.rv{opacity:1;transform:none}
         </div>
       </a>
 
+      <a class="card proj rv" data-c="funnel ai" href="shop-funnel.html" data-cursor="view">
+        <div class="proj__view"><div class="mock"><div class="m-bar"><i></i><i></i><i></i></div><div class="m-pic" style="background:#f26b3a;color:#3a1026"><h4>Stay until the lights come on.</h4><svg viewBox="0 0 1200 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><pattern id="wv" width="48" height="48" patternUnits="userSpaceOnUse" patternTransform="scale(1.25 .55) rotate(45)"><path fill="#f2b632" d="M0 0h48v48H0z"/><path fill="#c2255c" d="M0 0h24v24H0zM24 24h24v24H24z"/><path fill="#0f6e6e" d="M8 8h8v8H8zM32 32h8v8h-8z"/><path stroke="#3a1026" stroke-opacity=".25" stroke-width="1.5" d="M0 6h48M0 12h48M0 18h48M0 30h48M0 36h48M0 42h48"/></pattern></defs>
+<circle cx="850" cy="205" r="150" fill="#ffd27a"/><path fill="#d94d38" d="M0 150q150-40 300-6t330-4 570 2v60H0z" opacity=".55"/><path fill="#7a1f4a" d="M0 212h1200v80H0z"/><path stroke="#ffd27a" stroke-width="6" stroke-linecap="round" d="M770 232h170M800 250h120M740 268h190"/><path fill="#5a1738" d="M0 220l120-62 130 40 90-26 150 56H0z"/>
+<path fill="#3a1026" d="M0 300q320-70 640-24t560-6v160H0z"/><path fill="url(#wv)" d="M390 312h400l170 104H250z"/><path fill="#3a1026" opacity=".22" d="M390 312h110L395 416H250z"/><path fill="none" stroke="#ffe7b0" stroke-width="5" d="M390 312h400l170 104H250z"/>
+<ellipse cx="705" cy="352" rx="60" ry="16" fill="#26091a" opacity=".5"/><path fill="#e9a45c" d="M650 300h104l-10 50h-84z"/><path fill="#c67e3b" d="M716 300h38l-10 50h-34z"/><path fill="none" stroke="#e9a45c" stroke-width="8" d="M664 302q38-62 76 0"/><circle cx="560" cy="362" r="19" fill="#ffd27a"/><circle cx="592" cy="370" r="15" fill="#f26b3a"/><path stroke="#26091a" stroke-width="5" d="M1060 420q-6-120 26-250"/><path fill="none" stroke="#26091a" stroke-width="13" stroke-linecap="round" d="M1086 170q-60-34-104 14M1086 170q-34-60-84-52M1086 170q48-58 98-24M1086 170q62-16 86 42"/></svg></div></div></div>
+        <div class="proj__body">
+          <div class="proj__top"><span class="tag tag--sample">Interactive demo</span><span class="tag">E-commerce funnel</span></div>
+          <h3>Handwoven Mat Shop Funnel</h3>
+          <p>A shop funnel from first click to review request. Leave the cart, get your card declined, take the upsell, and watch the follow-up change.</p>
+          <ul><li>Order bump, upsell and downsell with live totals</li><li>Cart recovery that stops the moment someone pays</li></ul>
+          <div class="tools"><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Funnel strategy</span></div>
+          <span class="proj__link">Open live demo <span class="arrow">&#8599;</span></span>
+        </div>
+      </a>
+
       <a class="card proj rv" style="--d:1" data-c="funnel ai" href="dental-funnel.html" data-cursor="view">
         <div class="proj__view"><div class="mock"><div class="m-bar"><i></i><i></i><i></i></div><div class="m-dent"><div class="l"><h4>Book your cleaning in 60 seconds</h4><div class="ln"></div><div class="ln" style="width:65%"></div></div><div class="r"><b>Pick a time</b><span></span><span class="on"></span><span></span><span></span><span></span><span></span><span class="on"></span><span></span></div></div></div></div>
         <div class="proj__body">
@@ -610,14 +629,19 @@ h2.rv{opacity:1;transform:none}
         </div>
       </a>
 
-      <a class="card proj rv" data-c="funnel" href="realty-funnel.html" data-cursor="view">
-        <div class="proj__view"><div class="mock"><div class="m-bar"><i></i><i></i><i></i></div><div class="m-real"><h4>Find your next home</h4><div class="row"><div class="h"></div><div class="h"></div><div class="h"></div></div></div></div></div>
+      <a class="card proj rv" style="--d:1" data-c="funnel ai" href="real-estate-funnel.html" data-cursor="view">
+        <div class="proj__view"><div class="mock"><div class="m-bar"><i></i><i></i><i></i></div><div class="m-pic" style="background:#9bd8de;color:#17302b"><h4>Tell us the street you keep driving down.</h4><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path fill="#c9ecee" d="M90 120q30-44 78-20 40-40 84 0 60-4 60 36H60q0-20 30-16zM880 80q30-40 74-16 44-34 80 6 54 0 54 34H850q0-22 30-24z"/><path fill="#6fa89a" d="M0 250q200-90 420-30t420-20 360 30v190H0z"/><path fill="#3f7d62" d="M0 340q300-50 620-24t580-10v114H0z"/>
+<path fill="#17302b" d="M392 176L600 60l208 116v18H392z"/><path fill="#fff" d="M420 190L600 92l180 98v168H420z"/><path fill="#d8e6e6" d="M690 142l90 48v168h-90z"/><path stroke="#b9cccc" stroke-width="2" d="M420 206h360M420 222h360M420 238h360M420 254h360M420 270h360M420 286h360M420 302h360M420 318h360M420 334h360"/>
+<path fill="#c0392b" d="M568 256h64v102h-64z"/><path fill="#97281d" d="M612 256h20v102h-20z"/><circle cx="621" cy="310" r="4" fill="#ffe27a"/><g fill="#ffe27a" stroke="#17302b" stroke-width="7"><path d="M456 252h72v66h-72zM672 252h72v66h-72zM574 136h52v52h-52z"/></g><path stroke="#17302b" stroke-width="5" d="M492 252v66M456 285h72M708 252v66M672 285h72M600 136v52"/>
+<path fill="#17302b" d="M400 226h400v14H400zM386 356h428v16H386z"/><path fill="#fff" stroke="#b9cccc" stroke-width="2" d="M410 240h14v116h-14zM544 240h12v116h-12zM646 240h12v116h-12zM776 240h14v116h-14z"/><path fill="#d9cdb4" d="M560 372h80l50 48H510z"/>
+<path stroke="#6b4a2f" stroke-width="22" d="M950 380q8-90-6-170"/><circle cx="944" cy="150" r="88" fill="#3f7d62"/><circle cx="910" cy="122" r="52" fill="#5d9a78"/><g fill="none" stroke="#1f5a43" stroke-width="7" stroke-linecap="round"><path d="M330 400q-10-60-60-78M330 400q4-70-14-102M330 400q18-60 62-76M850 400q-10-54-52-70M850 400q6-62 0-96M850 400q20-54 62-62"/></g><path stroke="#17302b" stroke-width="8" d="M206 400V262"/><path fill="#c0392b" d="M150 270h112v66H150z"/><text x="206" y="312" fill="#fff" font-family="Rokkitt,Rockwell,serif" font-weight="700" font-size="27" text-anchor="middle">For sale</text></svg></div></div></div>
         <div class="proj__body">
-          <div class="proj__top"><span class="tag tag--sample">Sample build</span><span class="tag">Lead funnel</span></div>
+          <div class="proj__top"><span class="tag tag--sample">Interactive demo</span><span class="tag">Lead funnel</span></div>
           <h3>Real Estate Lead Funnel</h3>
-          <p>A property inquiry funnel that qualifies buyers and sends an instant text so the agent is first to reply.</p>
-          <ul><li>3-question form that tags hot, warm and cold leads</li><li>Pipeline stages from New Lead to Viewing Booked</li></ul>
-          <div class="tools"><span>GoHighLevel</span><span>Forms</span><span>Pipelines</span><span>Email</span></div>
+          <p>Five questions turn into a lead score. Hot buyers go straight to a viewing calendar while the agent gets an alert.</p>
+          <ul><li>A second agent is alerted if nobody calls in 5 minutes</li><li>Paid walkthrough page for home sellers</li></ul>
+          <div class="tools"><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Funnel strategy</span></div>
           <span class="proj__link">Open live demo <span class="arrow">&#8599;</span></span>
         </div>
       </a>
@@ -643,6 +667,76 @@ h2.rv{opacity:1;transform:none}
           <ul><li>Free 7-day workout plan as the lead magnet</li><li>Welcome email sequence that leads to a booked call</li></ul>
           <div class="tools"><span>GoHighLevel</span><span>Miro</span><span>Email</span><span>Booking</span></div>
           <span class="proj__link">Preview the funnel <span class="arrow">&#8599;</span></span>
+        </div>
+      </a>
+
+      <a class="card proj rv" style="--d:1" data-c="funnel ai" href="strongher-funnel.html" data-cursor="view">
+        <div class="proj__view"><div class="mock"><div class="m-bar"><i></i><i></i><i></i></div><div class="m-pic" style="background:#ff9d8a;color:#1c1b4b"><h4>Seven days. Your living room. No gym bag.</h4><svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path fill="#e87a68" d="M0 250h1200v130H0z"/><path fill="#ffd23f" d="M470 26h210v170H470z"/><path fill="#fff" d="M484 40h84v64h-84zM582 40h84v64h-84zM484 116h84v66h-84zM582 116h84v66h-84z"/><path fill="#ffe7a0" d="M484 40h84v64l-84-30zM582 40h84v64l-84-40z"/>
+<rect x="70" y="130" width="330" height="110" rx="26" fill="#1c1b4b"/><rect x="50" y="176" width="56" height="102" rx="22" fill="#2b2a68"/><rect x="364" y="176" width="56" height="102" rx="22" fill="#2b2a68"/><rect x="100" y="206" width="270" height="62" rx="14" fill="#34338a"/><path stroke="#1c1b4b" stroke-width="4" d="M235 208v58"/><rect x="116" y="150" width="74" height="66" rx="12" fill="#ffd23f" transform="rotate(-10 150 180)"/>
+<path fill="#c95f50" d="M350 366h610l-70-86H440z"/><path fill="#2340d9" d="M350 354h570l-66-82H430z"/><path fill="none" stroke="#8fa0ff" stroke-width="4" d="M386 344h500l-50-62H444z"/><path fill="#1a2fa6" d="M854 272l66 82h34q22-6 14-28l-54-60q-22-10-60 6z"/><ellipse cx="948" cy="336" rx="16" ry="20" fill="#2340d9"/><ellipse cx="948" cy="336" rx="7" ry="9" fill="#1a2fa6"/>
+<g><path fill="#fff" d="M556 318q34-4 48-26l28 4q8 18 40 20 16 4 14 18H556z"/><path fill="#1c1b4b" d="M554 330h134v9H554z"/><path stroke="#ff5a4a" stroke-width="5" d="M602 304l16 8M592 311l14 8"/></g>
+<path fill="#ff5a4a" d="M1010 296h54v54h-54z"/><path fill="#c93b2e" d="M1064 296l14-12v54l-14 12z"/><path fill="#ff8b7e" d="M1010 296l14-12h54l-14 12z"/><path fill="#ffd23f" d="M1084 304h46v46h-46z"/><path fill="#d9ab17" d="M1130 304l12-10v46l-12 10z"/><path fill="#fff" d="M1032 238h48v48h-48z"/><path fill="#d8d8ea" d="M1080 238l12-10v48l-12 10z"/><text x="1056" y="272" font-family="Outfit,sans-serif" font-weight="700" font-size="28" fill="#2340d9" text-anchor="middle">B</text>
+<path fill="#1c1b4b" d="M820 246h54l-8-60h-38z"/><path fill="none" stroke="#2c7a54" stroke-width="12" stroke-linecap="round" d="M846 186q-6-70-54-84M848 186q2-86 22-116M850 186q14-54 60-62"/></svg></div></div></div>
+        <div class="proj__body">
+          <div class="proj__top"><span class="tag tag--sample">Interactive demo</span><span class="tag">Coaching funnel</span></div>
+          <h3>StrongHer Follow-Up System</h3>
+          <p>The full back end behind my StrongHer map: free plan, booked call, enrollment, and what happens when someone misses the call.</p>
+          <ul><li>No-show and failed payment follow-up</li><li>Pay once or in three parts, with a real 24-hour discount</li></ul>
+          <div class="tools"><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Funnel strategy</span></div>
+          <span class="proj__link">Open live demo <span class="arrow">&#8599;</span></span>
+        </div>
+      </a>
+
+      <a class="card proj rv" data-c="funnel ai" href="webinar-funnel.html" data-cursor="view">
+        <div class="proj__view"><div class="mock"><div class="m-bar"><i></i><i></i><i></i></div><div class="m-pic" style="background:#2b1230;color:#fff6dc"><h4>Dinner is already made. You just got home at 3 a.m.</h4><svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path fill="#44204b" d="M0 60h1200v250H0z"/><path fill="#371a3d" d="M0 60h1200v14H0z"/><path fill="#17233f" d="M420 86h240v150H420z"/><circle cx="600" cy="126" r="24" fill="#ffd564"/><circle cx="590" cy="120" r="21" fill="#17233f"/><path fill="#0e1830" d="M420 200h40v-34h34v44h30v-60h38v52h40v-26h58v60H420z"/><path fill="#ffd564" d="M470 178h7v8h-7zM536 164h7v8h-7zM552 184h7v8h-7zM620 196h7v8h-7z"/><path fill="none" stroke="#fff6dc" stroke-width="9" d="M420 86h240v150H420zM540 86v150"/>
+<path fill="#d6322b" d="M60 74h190v252H60z"/><path fill="#a3221d" d="M222 74h28v252h-28z"/><path stroke="#7d1713" stroke-width="5" d="M60 162h190"/><path stroke="#fff6dc" stroke-width="8" stroke-linecap="round" d="M82 104v36M82 184v58"/><path fill="#ffd564" d="M150 194h50v40h-50z"/><path stroke="#2b1230" stroke-width="3" d="M158 206h34M158 216h26"/>
+<path fill="#fff6dc" d="M290 296h910v20H290z"/><path fill="#6a3470" d="M300 316h900v64H300z"/><path stroke="#44204b" stroke-width="5" d="M500 316v64M700 316v64M900 316v64"/>
+<path fill="#22262f" d="M740 284h210v14H740z"/><path fill="#f08a24" d="M776 206h140v80H776z"/><path fill="#c86a10" d="M880 206h36v80h-36z"/><path fill="#ffb35c" d="M764 194h164v16H764z"/><path stroke="#22262f" stroke-width="10" stroke-linecap="round" d="M760 232h14M918 232h14M846 192v-12"/><g fill="none" stroke="#fff6dc" stroke-width="6" stroke-linecap="round" opacity=".75"><path d="M806 170q-16-20 0-40t0-40M846 164q-16-20 0-40t0-40M886 170q-16-20 0-40t0-40"/></g>
+<g><path fill="#ffd564" d="M340 262h96v34h-96zM340 224h96v34h-96z"/><path fill="#6fb35f" d="M350 230h34v22h-34zM390 268h36v22h-36z"/><path fill="#d6322b" d="M390 230h36v22h-36zM350 268h34v22h-34z"/><path fill="#fff" d="M334 256h108v6H334zM334 218h108v6H334z"/><path fill="#ffd564" d="M456 262h96v34h-96z"/><path fill="#f08a24" d="M466 268h76v22h-76z"/><path fill="#fff" d="M450 256h108v6H450z"/></g>
+<path fill="#c98a4b" d="M1000 280h150v16h-150z"/><path fill="#d6322b" d="M1030 262a16 16 0 1 1 32 0v18h-32z"/><path fill="#6fb35f" d="M1080 280q4-34 34-36 6 26-10 36z"/></svg></div></div></div>
+        <div class="proj__body">
+          <div class="proj__top"><span class="tag tag--sample">Interactive demo</span><span class="tag">Webinar funnel</span></div>
+          <h3>Live Class Funnel</h3>
+          <p>Registration, reminders, the live class and a 48-hour replay. People who miss it get a different email from people who came.</p>
+          <ul><li>Countdown to the real class date</li><li>Price changes on its own when the replay ends</li></ul>
+          <div class="tools"><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Funnel strategy</span></div>
+          <span class="proj__link">Open live demo <span class="arrow">&#8599;</span></span>
+        </div>
+      </a>
+
+      <a class="card proj rv" style="--d:1" data-c="funnel ai" href="membership-funnel.html" data-cursor="view">
+        <div class="proj__view"><div class="mock"><div class="m-bar"><i></i><i></i><i></i></div><div class="m-pic" style="background:#0c6aa6;color:#fff"><h4>The water is cold. Bring a friend.</h4><svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path fill="#58b4d8" d="M0 40h1200v170H0z"/><circle cx="250" cy="120" r="52" fill="#ffe9a8"/><path fill="#fff" opacity=".85" d="M470 90q24-34 62-16 34-30 68 2 44-2 44 26H448q0-12 22-12z"/><path fill="#3b7f86" d="M820 210q70-80 170-84t210 40v60H820z"/><path fill="#fff" d="M1000 40h46l12 104h-70z"/><path fill="#ff5b1f" d="M997 66h52l3 24h-58zM991 112h64l3 24h-70z"/><path fill="#062f4f" d="M994 18h58v24h-58z"/><path fill="#ffe9a8" d="M1006 22h34v16h-34z"/><path fill="#062f4f" d="M988 18l35-20 35 20z"/>
+<path fill="#0f83bd" d="M0 200q75-24 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0v180H0z"/><path fill="#0c6aa6" d="M0 262q75-24 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0v120H0z"/>
+<path fill="#ff5b1f" d="M640 180h64l20 82H620z"/><path fill="#c93f0c" d="M684 180h20l20 82h-30z"/><path fill="#fff" d="M633 208h78l5 20h-88z"/><path stroke="#062f4f" stroke-width="7" d="M672 180v-34"/><circle cx="672" cy="142" r="11" fill="#ffe9a8"/>
+<g><path fill="#e8b48e" d="M332 236q0-40 38-40t38 40v26h-76z"/><path fill="#ff5b1f" d="M328 224q4-46 42-46t42 46z"/><path fill="none" stroke="#062f4f" stroke-width="7" d="M340 236h26M376 236h26M366 236h10"/><path fill="none" stroke="#e8b48e" stroke-width="17" stroke-linecap="round" d="M420 266q40-60 82-20"/><path fill="#8f5a3a" d="M470 292q0-38 36-38t36 38v24h-72z"/><path fill="#ffe9a8" d="M466 280q4-44 40-44t40 44z"/><path fill="none" stroke="#062f4f" stroke-width="7" d="M478 292h24M512 292h24M502 292h10"/></g>
+<path fill="#063f6b" d="M0 318q75-24 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0v70H0z"/><g fill="none" stroke="#bfe9f2" stroke-width="6" stroke-linecap="round"><path d="M300 274q40-12 80 0M580 276q90-16 180 0M150 240q34-10 68 0M900 292q50-14 100 0M700 344q50-14 100 0"/></g></svg></div></div></div>
+        <div class="proj__body">
+          <div class="proj__top"><span class="tag tag--sample">Interactive demo</span><span class="tag">Membership funnel</span></div>
+          <h3>Swim Club Membership Funnel</h3>
+          <p>A free week, then monthly or yearly billing. See what happens when a card fails, or when a member wants to leave.</p>
+          <ul><li>Card rescue with seven days of extra access</li><li>Offers to stay that match the reason for leaving</li></ul>
+          <div class="tools"><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Funnel strategy</span></div>
+          <span class="proj__link">Open live demo <span class="arrow">&#8599;</span></span>
+        </div>
+      </a>
+
+      <a class="card proj rv" data-c="funnel ai" href="quote-funnel.html" data-cursor="view">
+        <div class="proj__view"><div class="mock"><div class="m-bar"><i></i><i></i><i></i></div><div class="m-pic" style="background:#ffd93b;color:#202a5b"><h4>That beige has had a good run.</h4><svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path fill="#d9ccb0" d="M0 40h1200v290H0z"/><path fill="#d7263d" d="M0 40h690q-26 22 4 46-40 18 6 44-44 20 2 46-50 24-4 50-38 16 0 46-34 22 6 58H0z"/><path fill="#fff" d="M0 312h1200v18H0z"/><path fill="#b98a57" d="M0 330h1200v50H0z"/><path stroke="#9c7040" stroke-width="3" d="M0 354h1200M200 330v24M520 354v26M820 330v24M1040 354v26"/>
+<path fill="#7ec8e8" d="M130 86h180v150H130z"/><path fill="#fff" opacity=".9" d="M170 160q16-24 42-12 22-20 46 4 24 0 24 18H156q0-10 14-10z"/><path fill="none" stroke="#fff" stroke-width="14" d="M130 86h180v150H130zM220 86v150"/>
+<path stroke="#202a5b" stroke-width="13" d="M480 362L548 84M640 362L580 84"/><path stroke="#202a5b" stroke-width="11" d="M538 118h52M526 166h76M514 214h100M502 262h122M490 312h144"/>
+<path fill="#fff" d="M700 118h34v132h-34z"/><path fill="#d7263d" d="M700 118h17v132h-17z"/><path fill="none" stroke="#202a5b" stroke-width="10" d="M717 250v20h74v44"/><path fill="#202a5b" d="M780 306h22v62h-22z"/>
+<g><path fill="#c5cbd8" d="M880 270h110v92H880z"/><path fill="#9aa3b7" d="M960 270h30v92h-30z"/><path fill="#d7263d" d="M880 298h110v36H880z"/><ellipse cx="935" cy="270" rx="55" ry="13" fill="#d7263d"/><path fill="#d7263d" d="M896 274h16v32q-8 10-16 0z"/><path fill="none" stroke="#202a5b" stroke-width="5" d="M880 272q55-86 110 0"/><path fill="#c5cbd8" d="M1020 296h84v66h-84z"/><path fill="#9aa3b7" d="M1082 296h22v66h-22z"/><path fill="#7ec8e8" d="M1020 316h84v26h-84z"/><ellipse cx="1062" cy="296" rx="42" ry="10" fill="#7ec8e8"/></g></svg></div></div></div>
+        <div class="proj__body">
+          <div class="proj__top"><span class="tag tag--sample">Interactive demo</span><span class="tag">Quote funnel</span></div>
+          <h3>House Painter Quote Funnel</h3>
+          <p>Pick your rooms and the price range changes as you click. Then a visit, a fixed quote and a deposit.</p>
+          <ul><li>Live price calculator written in JavaScript</li><li>Quote follow-up that stops once the deposit is paid</li></ul>
+          <div class="tools"><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Funnel strategy</span></div>
+          <span class="proj__link">Open live demo <span class="arrow">&#8599;</span></span>
         </div>
       </a>
 

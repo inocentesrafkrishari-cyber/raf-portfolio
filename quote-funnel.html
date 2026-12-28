@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brightside quote funnel</title><meta name="claude:search" content="A working sample quote request funnel for a made-up house painting company. Visitors choose rooms, size and finish, see a price range update live, request a visit, approve the quote and pay a deposit. A back-end panel shows follow-up, deposit and review automations. Painted wall illustration in cherry, sky and lemon.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Hanken+Grotesk:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#fff;--ink:#202a5b;--hot:#202a5b;--on:#fff;--focus:#d7263d;--bad:#a3122f;--disp:"Bowlby One",Impact,sans-serif;--w:400;--body:"Hanken Grotesk",system-ui,sans-serif;--r:6px}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+:root{color-scheme:light}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip;padding-bottom:140px}
+h1,h2,h3{font-family:var(--disp);font-weight:var(--w);line-height:1.08;margin:0 0 .5em;text-wrap:balance}h1{font-size:clamp(34px,6.4vw,58px)}h2{font-size:clamp(27px,4vw,40px)}h3{font-size:21px}
+p{margin:0 0 1em;max-width:62ch}svg{display:block}.band{padding:clamp(36px,6vw,76px) max(5vw,18px)}.in{max-width:1120px;margin:auto}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:clamp(24px,5vw,60px);align-items:start}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px max(5vw,18px)}.top b{font:var(--w) 23px var(--disp)}
+button,.btn{font:600 16px var(--body);min-height:46px;padding:10px 20px;border:0;border-radius:var(--r);background:var(--hot);color:var(--on);cursor:pointer}button:hover{filter:brightness(1.08)}button.quiet{background:transparent;color:inherit;text-decoration:underline;text-underline-offset:4px;padding-inline:6px}:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+label{display:block;font-weight:600;margin:0 0 14px}input:not([type=checkbox]):not([type=radio]),select{display:block;width:100%;font:16px var(--body);min-height:48px;margin-top:5px;padding:10px 13px;border:1.5px solid var(--ink);border-radius:var(--r);background:#fff;color:#1b1b1b}label.row{display:flex;gap:12px;align-items:flex-start;font-weight:400}label.row input{width:22px;height:22px;flex:none;margin:2px 0;accent-color:var(--hot)}
+.err{color:var(--bad);font-weight:600}.sum{list-style:none;margin:0 0 18px;padding:0}.sum li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}.sum li:last-child{font-weight:700;font-size:20px;border:0}
+.note{font-size:14px;margin:0;max-width:none}footer.band{padding-block:34px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>.wall{background:#ffd93b}.wall .band{padding-bottom:10px}.wall p{font-size:19px}.wall svg{width:100%;height:auto;min-height:290px}h1{font-size:clamp(31px,5.6vw,52px)}.opts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px;padding:0;border:0}.opts legend{font-weight:700;font-size:19px;margin-bottom:10px;padding:0}.opts label{margin:0;border:2px solid var(--ink);border-radius:var(--r);padding:11px 16px;display:flex;gap:9px;align-items:center;min-height:46px}.opts input{accent-color:#d7263d;width:20px;height:20px;margin:0}.opts label:has(:checked){background:#ffd93b}.est{background:#d7263d;color:#fff;padding:26px;border-radius:12px}.est strong{display:block;font:400 clamp(30px,5vw,44px)/1.1 var(--disp);margin:4px 0 16px}#lines li{font-size:17px;font-weight:400;border-bottom:1px solid #ffffff55}</style>
+<header class="top wall"><b>Brightside</b><button class="quiet" type="button" data-go="quote">Get a price</button></header>
+<main data-view="home">
+<section class="wall"><div class="band"><div class="in"><h1>That beige has had a good run.</h1><p>We paint homes inside, in two to five days, and we move the sofa. See a price range in under a minute.</p><button type="button" data-go="quote">Price my rooms</button></div></div>
+<svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A beige wall half painted red, with a ladder, a roller and paint tins">
+<path fill="#d9ccb0" d="M0 40h1200v290H0z"/><path fill="#d7263d" d="M0 40h690q-26 22 4 46-40 18 6 44-44 20 2 46-50 24-4 50-38 16 0 46-34 22 6 58H0z"/><path fill="#fff" d="M0 312h1200v18H0z"/><path fill="#b98a57" d="M0 330h1200v50H0z"/><path stroke="#9c7040" stroke-width="3" d="M0 354h1200M200 330v24M520 354v26M820 330v24M1040 354v26"/>
+<path fill="#7ec8e8" d="M130 86h180v150H130z"/><path fill="#fff" opacity=".9" d="M170 160q16-24 42-12 22-20 46 4 24 0 24 18H156q0-10 14-10z"/><path fill="none" stroke="#fff" stroke-width="14" d="M130 86h180v150H130zM220 86v150"/>
+<path stroke="#202a5b" stroke-width="13" d="M480 362L548 84M640 362L580 84"/><path stroke="#202a5b" stroke-width="11" d="M538 118h52M526 166h76M514 214h100M502 262h122M490 312h144"/>
+<path fill="#fff" d="M700 118h34v132h-34z"/><path fill="#d7263d" d="M700 118h17v132h-17z"/><path fill="none" stroke="#202a5b" stroke-width="10" d="M717 250v20h74v44"/><path fill="#202a5b" d="M780 306h22v62h-22z"/>
+<g><path fill="#c5cbd8" d="M880 270h110v92H880z"/><path fill="#9aa3b7" d="M960 270h30v92h-30z"/><path fill="#d7263d" d="M880 298h110v36H880z"/><ellipse cx="935" cy="270" rx="55" ry="13" fill="#d7263d"/><path fill="#d7263d" d="M896 274h16v32q-8 10-16 0z"/><path fill="none" stroke="#202a5b" stroke-width="5" d="M880 272q55-86 110 0"/><path fill="#c5cbd8" d="M1020 296h84v66h-84z"/><path fill="#9aa3b7" d="M1082 296h22v66h-22z"/><path fill="#7ec8e8" d="M1020 316h84v26h-84z"/><ellipse cx="1062" cy="296" rx="42" ry="10" fill="#7ec8e8"/></g></svg></section>
+<section class="band"><div class="in two"><div><h2>What you get before we start</h2><p>One written price after a visit. If we need another coat, that's our problem and our paint.</p></div><ul class="sum"><li><span>Price range</span><span>Right now</span></li><li><span>Home visit</span><span>Free, 30 minutes</span></li><li><span>Written quote</span><span>Next day</span></li><li><span>Deposit</span><span>25%</span></li><li><span>The rest</span><span>When you're happy with it</span></li></ul></div></section></main>
+<main data-view="quote" hidden class="band"><div class="in two"><form id="qf"><h1>What are we painting?</h1><div id="rooms"></div>
+<fieldset class="opts"><legend>How big are the rooms?</legend><label><input id="z1" type="radio" name="size" value="0.8">Small</label><label><input id="z2" type="radio" name="size" value="1" checked>Medium</label><label><input id="z3" type="radio" name="size" value="1.35">Large</label></fieldset>
+<fieldset class="opts"><legend>Anything else?</legend><label><input id="x-ceil" type="checkbox">Ceilings too</label><label><input id="x-dark" type="checkbox">Covering a dark colour</label></fieldset>
+<label>First name<input id="p-name" required autocomplete="given-name"></label><label>Email<input id="p-email" type="email" required autocomplete="email"></label><label>Phone, if you'd like a call<input id="p-phone" type="tel" autocomplete="tel"></label><button>Book my free visit</button><p id="q-msg" class="err" role="alert" style="margin-top:12px"></p></form>
+<div class="est" aria-live="polite"><p style="margin:0">Your price range</p><strong id="range"></strong><ul class="sum" id="lines"></ul><p class="note">This is an estimate. The final price comes after the visit.</p></div></div></main>
+<main data-view="visit" hidden class="band wall" style="min-height:80vh"><div class="in"><h1>We'll bring the colour cards.</h1><p id="v-text"></p><p>Press Skip in the bar below, or open the back end to send the written quote.</p></div></main>
+<main data-view="written" hidden class="band"><div class="in two"><div><h1>Your written quote</h1><p id="wr-text"></p><ul class="sum" id="wr-list"></ul></div><form id="dep" style="background:#7ec8e8;padding:26px;border-radius:12px"><h2 id="dep-title"></h2><p>This holds your dates. You pay the rest when the job is done and you've walked through every room.</p><fieldset style="border:0;padding:0;margin:0 0 14px"><legend style="font-weight:600;margin-bottom:8px">Test card</legend><label class="row"><input id="d-ok" type="radio" name="dcard" checked><span>Card that works</span></label><label class="row"><input id="d-no" type="radio" name="dcard"><span>Card that gets declined</span></label></fieldset><button>Approve and pay the deposit</button><p id="d-msg" class="err" role="alert" style="margin-top:12px"></p></form></div></main>
+<main data-view="done" hidden class="band wall" style="min-height:80vh"><div class="in"><h1>You're on the calendar.</h1><p id="d-text"></p><p>Take the pictures down the night before. We'll do the sofa.</p></div></main>
+<footer class="band" style="background:#202a5b;color:#fff"><p class="note">Sample funnel for a made-up company, built by Raf Inocentes. Prices are examples and no payment is taken.</p><p style="margin:14px 0 0"><a href="index.html#work" style="color:inherit">Back to my portfolio</a></p></footer>
+
+<style>
+#be{position:fixed;inset:auto 0 0;z-index:9;background:#16181d;color:#f3f3f0;font:15px/1.45 var(--body);max-height:86vh;display:flex;flex-direction:column}
+.bar{display:flex;gap:10px;align-items:center;padding:10px max(4vw,14px)}.bar p{flex:1;margin:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:none}
+#be button{font-size:14px;min-height:44px;padding:8px 14px;background:#f3f3f0;color:#16181d;border-radius:6px;white-space:nowrap}#be #be-skip{background:#ffd34d}#be #be-skip:disabled{background:#3a3d45;color:#c4c6cc;cursor:default;filter:none}
+#be-body{overflow:auto;padding:4px max(4vw,14px) 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:24px}#be h3{font:600 17px var(--body);margin:14px 0 8px}
+#be-stages,#be-log{list-style:none;margin:0;padding:0}#be-stages{display:flex;flex-wrap:wrap;gap:6px}#be-stages li{padding:5px 10px;border-radius:5px;background:#2a2d35}#be-stages [aria-current]{background:#ffd34d;color:#16181d;font-weight:700}
+#be-tags span{display:inline-block;margin:0 6px 6px 0;padding:3px 9px;border:1px solid #6d717c;border-radius:5px}#be-acts{display:flex;flex-wrap:wrap;gap:8px}
+#be-log li{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:8px 0;border-top:1px solid #343741}#be-log b{color:#ffd34d}#be small{display:block;color:#b9bcc5;font-size:13px;font-weight:400}
+#be details{border-top:1px solid #343741;padding:8px 0}#be summary{cursor:pointer;font-weight:600;min-height:44px}#be details p{margin:10px 0}
+#chat-open{position:fixed;right:16px;bottom:82px;z-index:7;box-shadow:0 3px 12px #0004}#chat{position:fixed;right:16px;bottom:140px;z-index:8;width:min(350px,calc(100vw - 32px));max-height:min(480px,calc(100vh - 170px));background:#fff;color:#1b1b1b;border-radius:14px;box-shadow:0 10px 40px #0006;padding:14px;display:flex;flex-direction:column;gap:10px}
+#chat header{display:flex;justify-content:space-between;align-items:center;font-weight:700}#chat header button{background:none;color:#1b1b1b;padding:4px 8px}#chat-log{overflow:auto;min-height:90px;display:flex;flex-direction:column;gap:8px}#chat-log p{margin:0;padding:9px 12px;border-radius:12px;background:#ececec;font-size:15px;max-width:88%}#chat-log .me{align-self:flex-end;background:#1b1b1b;color:#fff}
+#chat-chips{display:flex;flex-wrap:wrap;gap:6px}#chat-chips button{font-size:14px;min-height:44px;padding:6px 11px;background:#ececec;color:#1b1b1b}#chat-form{display:flex;gap:8px}#chat-form input{margin:0;flex:1}
+@media(max-width:560px){.bar p{display:none}.bar button{flex:1}}
+</style>
+<button id="chat-open" type="button">Ask a question</button>
+<section id="chat" hidden aria-label="Chat"><header>Brightside helper<button id="chat-close" type="button">Close</button></header><div id="chat-log" aria-live="polite"></div><div id="chat-chips"></div><form id="chat-form"><input id="chat-text" aria-label="Your question" placeholder="Type a question" autocomplete="off"><button>Send</button></form></section>
+<aside id="be" aria-label="Back end"><div class="bar"><p id="be-last"></p><button id="be-skip" type="button"></button><button id="be-open" type="button" aria-expanded="false">See back end</button></div>
+<div id="be-body" hidden><div><h3>Pipeline</h3><ul id="be-stages"></ul><h3>Contact tags</h3><div id="be-tags"></div><h3>What the owner can do</h3><div id="be-acts"></div><h3>Clock</h3><p><span id="be-clock"></span>. <span id="be-next"></span>.</p><p class="note">Demo only. No real email, text or payment is sent.</p></div><div><h3>Messages sent</h3><div id="be-inbox"></div></div><div><h3>Automation log</h3><ul id="be-log"></ul></div></div></aside>
+<script>
+{
+// ENGINE: a small pretend CRM that all three funnels share.
+// Nothing leaves this page. No email, text or payment is real.
+
+const $ = id => document.getElementById(id);          // short way to find an element
+const DAY = 1440;                                      // minutes in one day
+const crm = { clock: 0, stage: '', tags: [], log: [], inbox: [], queue: [], contact: {} };
+
+// Turn typed text into safe text before it joins the page
+const safe = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// Work in cents, so 0.1 + 0.2 never goes wrong
+const money = cents => '$' + (cents / 100).toFixed(cents % 100 ? 2 : 0);
+
+// "Day 2, 3h" style clock
+function when(mins) {
+  const d = Math.floor(mins / DAY), h = Math.floor(mins % DAY / 60), m = Math.floor(mins % 60);
+  return 'Day ' + d + (h ? ', ' + h + 'h' : '') + (m ? ' ' + m + 'm' : '');
+}
+function span(mins) {
+  if (mins < 60) return Math.round(mins) + ' min';
+  if (mins < DAY) return Math.round(mins / 60) + ' h';
+  const d = Math.round(mins / DAY);
+  return d + (d === 1 ? ' day' : ' days');
+}
+
+function log(flow, text) { crm.log.unshift({ at: crm.clock, flow, text }); draw(); }
+function setStage(name) { if (crm.stage !== name) { crm.stage = name; log('CRM', 'Deal moved to ' + name); } }
+function addTag(tag) { if (!crm.tags.includes(tag)) { crm.tags.push(tag); draw(); } }
+
+// Send a pretend message. FUNNEL.mail holds the copy; the text is a function so it can use the contact's name.
+function send(flow, key) {
+  const m = FUNNEL.mail[key];
+  crm.inbox.unshift({ at: crm.clock, kind: m.kind || 'Email', to: m.to || 'Customer', subject: m.subject, body: m.body(), cta: m.cta, act: m.act });
+  log(flow, (m.kind || 'Email') + ' sent' + (m.to ? ' to ' + m.to : '') + ': ' + m.subject);
+}
+
+// Put a step in the waiting line. group lets us cancel a whole sequence later.
+function later(mins, group, flow, label, run) {
+  crm.queue.push({ at: crm.clock + mins, group, flow, label, run });
+  crm.queue.sort((a, b) => a.at - b.at);
+  draw();
+}
+function stopGroup(group, why) {
+  const before = crm.queue.length;
+  crm.queue = crm.queue.filter(q => q.group !== group);
+  const n = before - crm.queue.length;
+  if (n) log('STOP', n + (n === 1 ? ' waiting step' : ' waiting steps') + ' cancelled: ' + why);
+}
+// Jump the clock to the next waiting step and run it
+function skipAhead() {
+  const next = crm.queue.shift();
+  if (!next) return;
+  crm.clock = Math.max(crm.clock, next.at);
+  next.run();
+  draw();
+}
+
+// Show one page of the funnel and hide the others
+function go(view) {
+  document.querySelectorAll('[data-view]').forEach(v => v.hidden = v.dataset.view !== view);
+  window.scrollTo(0, 0);
+  if (FUNNEL.onView) FUNNEL.onView(view);
+}
+
+// ---- The back-end panel ----
+function draw() {
+  if (!$('be-last')) return;
+  const next = crm.queue[0], last = crm.log[0];
+  $('be-last').textContent = last ? last.text : 'Waiting for the first lead';
+  $('be-skip').disabled = !next;
+  $('be-skip').textContent = next ? 'Skip ' + span(next.at - crm.clock) : 'Nothing waiting';
+  $('be-next').textContent = next ? 'Next: ' + next.label : 'No steps are waiting';
+  $('be-clock').textContent = when(crm.clock);
+  $('be-stages').innerHTML = FUNNEL.stages.map(s => '<li' + (s === crm.stage ? ' aria-current="step"' : '') + '>' + safe(s) + '</li>').join('');
+  $('be-tags').innerHTML = crm.tags.map(t => '<span>' + safe(t) + '</span>').join('') || 'No tags yet';
+  $('be-log').innerHTML = crm.log.slice(0, 40).map(l => '<li><b>' + safe(l.flow) + '</b><span>' + safe(l.text) + '<small>' + when(l.at) + '</small></span></li>').join('') || '<li><span>Use the funnel and each step shows up here.</span></li>';
+  $('be-inbox').innerHTML = crm.inbox.map((m, i) => '<details' + (i ? '' : ' open') + '><summary>' + safe(m.subject) + '<small>' + safe(m.kind) + ' to ' + safe(m.to) + ', ' + when(m.at) + '</small></summary><p>' + safe(m.body).replace(/\n/g, '<br>') + '</p>' + (m.cta ? '<button type="button" data-mail="' + i + '">' + safe(m.cta) + '</button>' : '') + '</details>').join('') || '<p>No messages yet.</p>';
+  const acts = (FUNNEL.actions || []).filter(a => a.show());
+  $('be-acts').innerHTML = acts.map(a => '<button type="button" data-act="' + FUNNEL.actions.indexOf(a) + '">' + safe(a.label) + '</button>').join('') || 'Nothing for the owner to do right now.';
+}
+function openPanel(open) {
+  $('be').classList.toggle('open', open);
+  $('be-body').hidden = !open;
+  $('be-open').textContent = open ? 'Close' : 'See back end';
+  $('be-open').setAttribute('aria-expanded', open);
+}
+
+// ---- The chat helper: matches keywords, so it can never invent an answer ----
+function say(who, text) {
+  const p = document.createElement('p');
+  p.className = who; p.textContent = text;
+  $('chat-log').append(p);
+  $('chat-log').scrollTop = 1e6;
+}
+function ask(text) {
+  say('me', text);
+  const hit = FUNNEL.bot.find(b => b.match.test(text)) || FUNNEL.botFallback;
+  say('bot', hit.answer);
+  log('BOT', hit.handoff ? 'Chat passed to a person, task due in 15 minutes' : 'Bot answered a question');
+  if (hit.handoff) addTag('status:needs-human');
+}
+
+// ---- Wire everything up ----
+document.addEventListener('click', e => {
+  const b = e.target.closest('button,a');
+  if (!b) return;
+  if (b.dataset.go) { e.preventDefault(); go(b.dataset.go); }
+  if (b.dataset.mail) { const m = crm.inbox[b.dataset.mail]; openPanel(false); m.act(); }
+  if (b.dataset.act) { FUNNEL.actions[b.dataset.act].run(); draw(); }
+  if (b.dataset.ask) ask(b.dataset.ask);
+});
+function start() {
+  $('be-open').onclick = () => openPanel($('be-body').hidden);
+  $('be-skip').onclick = skipAhead;
+  $('chat-open').onclick = () => { const c = $('chat'); c.hidden = !c.hidden; if (!$('chat-log').children.length) say('bot', FUNNEL.botHello); };
+  $('chat-close').onclick = () => $('chat').hidden = true;
+  $('chat-form').onsubmit = e => { e.preventDefault(); const v = $('chat-text').value.trim(); if (v) ask(v); $('chat-text').value = ''; };
+  $('chat-chips').innerHTML = FUNNEL.chips.map(c => '<button type="button" data-ask="' + safe(c) + '">' + safe(c) + '</button>').join('');
+  draw();
+}
+
+// QUOTE REQUEST FUNNEL
+// Each room is [name, price in cents]. Change a number here and the whole page follows.
+const ROOMS = [['Bedroom', 42000], ['Living room', 65000], ['Kitchen', 48000], ['Hallway', 30000], ['Bathroom', 28000]];
+let fixed = 0, paid = false, left = 0;
+const first = () => crm.contact.name || 'there';
+$('rooms').innerHTML = '<fieldset class="opts"><legend>Pick your rooms</legend>' + ROOMS.map((r, i) => '<label><input id="room' + i + '" type="checkbox"' + (i === 1 ? ' checked' : '') + '>' + r[0] + '</label>').join('') + '</fieldset>';
+
+// Add up the rooms, then apply size and extras. Returns the middle price in cents.
+function estimate() {
+  const size = Number(document.querySelector('[name=size]:checked').value);
+  const lines = ROOMS.filter((r, i) => $('room' + i).checked).map(([n, c]) => [n, c * size]);
+  const rooms = lines.reduce((sum, l) => sum + l[1], 0);
+  if ($('x-ceil').checked && rooms) lines.push(['Ceilings', rooms * 0.25]);
+  if ($('x-dark').checked && rooms) lines.push(['Extra coat', rooms * 0.15]);
+  return { lines, total: lines.reduce((sum, l) => sum + l[1], 0) };
+}
+const round10 = c => Math.round(c / 1000) * 1000;      // nearest $10
+const big = c => '$' + Math.round(c / 100).toLocaleString('en-US');
+function showEstimate() {
+  const { lines, total } = estimate();
+  $('range').textContent = total ? big(round10(total * 0.9)) + ' to ' + big(round10(total * 1.15)) : 'Pick a room';
+  $('lines').innerHTML = lines.map(([n, c]) => '<li><span>' + n + '</span><span>about ' + big(round10(c)) + '</span></li>').join('');
+}
+const deposit = () => Math.round(fixed * 0.25);
+
+const FUNNEL = {
+  stages: ['New request', 'Visit booked', 'Quote sent', 'Deposit paid', 'Job done', 'Paid in full', 'Lost'],
+  mail: {
+    got: { subject: 'Your price range, and what happens next', body: () => 'Hi ' + first() + ', your range is ' + $('range').textContent + '.\n\nWe will visit in two days, look at the walls and give you one fixed price.' },
+    team: { to: 'Estimator', kind: 'App alert', subject: 'New visit to confirm', body: () => first() + ', ' + estimate().lines.map(l => l[0].toLowerCase()).join(', ') + '. ' + (crm.contact.phone ? 'Prefers a call.' : 'Email only.') },
+    d1: { subject: 'Tomorrow: 30 minutes, no hard sell', body: () => 'We will measure, check for damp and leave colour cards. Nothing to prepare.' },
+    quote: { subject: 'Your fixed price: ', body: () => 'It is ' + big(fixed) + ', all in. The quote is good for 14 days.', cta: 'See my quote', act: () => go('written') },
+    f1: { subject: 'Did you pick a colour?', body: () => 'If you are stuck between two, paint a big square of each and look at it at 7 in the evening.', cta: 'See my quote', act: () => go('written') },
+    f2: { subject: 'Your quote ends in 4 days', body: () => 'After that we need to check paint prices again. If you went with someone else, tell us and we will close it.', cta: 'See my quote', act: () => go('written') },
+    dep: { subject: 'You are on the calendar', body: () => 'We received your deposit of ' + big(deposit()) + '. We start in one week, at 8 in the morning.' },
+    failed: { subject: "Your card didn't go through", body: () => 'Nothing was charged. Your quote is still open.', cta: 'Try again', act: () => go('written') },
+    prep: { subject: 'Take the pictures down tonight', body: () => 'We start tomorrow at 8. Move anything breakable. We do the sofa.' },
+    final: { subject: 'All done. Have a walk round', body: () => 'Check every room. If something is not right, reply and we will come back. If you are happy, the balance is ' + big(left) + '.' },
+    review: { subject: 'How do the walls look a week later?', body: () => 'Tell us honestly. If you have two minutes, a review helps the next person choose.' }
+  },
+  actions: [
+    { label: 'Visit done: send the fixed price', show: () => crm.stage === 'Visit booked', run: sendQuote },
+    { label: 'Mark the job as done', show: () => crm.stage === 'Deposit paid', run: finishJob },
+    { label: 'Customer pays the balance', show: () => crm.stage === 'Job done', run: () => { log('PAY', 'Payment received: ' + big(left)); setStage('Paid in full'); later(7 * DAY, 'care', 'Q6', 'review request', () => send('Q6', 'review')); } }
+  ],
+  chips: ['How long does it take?', 'Do you move furniture?', 'I see black mould'],
+  botHello: 'Hi! I am the automated helper for Brightside. Ask me about prices, dates or how we work.',
+  bot: [
+    { match: /mou?ld|damp|lead|asbestos|leak|crack/i, handoff: true, answer: 'Please do not sand or scrape it. That needs a proper look first, so I have asked our estimator to contact you.' },
+    { match: /complain|refund|person|human|angry/i, handoff: true, answer: 'I have passed this to a person. They will contact you today.' },
+    { match: /long|days|when|start/i, answer: 'Most homes take two to five days. We usually start about a week after the deposit.' },
+    { match: /furniture|sofa|move|cover/i, answer: 'Yes, we move and cover it, then put it back. You take down pictures and breakables.' },
+    { match: /price|cost|much|quote/i, answer: 'Press "Get a price" and pick your rooms. You will see a range right away and a fixed price after a free visit.' },
+    { match: /deposit|pay/i, answer: 'It is 25% to hold your dates. You pay the rest after you have checked every room.' }
+  ],
+  botFallback: { handoff: true, answer: 'I would rather not guess. I have asked our estimator to reply.' },
+  onView: v => { if (v === 'quote') showEstimate(); if (v === 'written' && paid) go('done'); }
+};
+$('qf').oninput = showEstimate;
+$('qf').onsubmit = e => {
+  e.preventDefault();
+  if (!estimate().total) { $('q-msg').textContent = 'Pick at least one room first.'; return; }
+  $('q-msg').textContent = ''; showEstimate();
+  crm.contact = { name: $('p-name').value.trim(), email: $('p-email').value.trim(), phone: $('p-phone').value.trim() };
+  ['visit', 'chase', 'job', 'care'].forEach(g => stopGroup(g, 'a new request came in')); paid = false;
+  setStage('New request'); addTag('source:price-page'); if (estimate().total > 150000) addTag('size:big-job');
+  send('Q1', 'got'); send('Q1', 'team'); setStage('Visit booked');
+  later(DAY, 'visit', 'Q2', 'visit reminder', () => send('Q2', 'd1'));
+  later(3 * DAY, 'visit', 'Q3', 'written quote', sendQuote);
+  $('v-text').textContent = 'Thanks, ' + first() + '. We visit in two days and email your fixed price the day after.'; go('visit');
+};
+function sendQuote() {
+  stopGroup('visit', 'the visit is done');
+  fixed = round10(estimate().total); left = fixed - deposit();
+  FUNNEL.mail.quote.subject = 'Your fixed price: ' + big(fixed);
+  setStage('Quote sent'); send('Q3', 'quote');
+  $('wr-text').textContent = 'For ' + first() + '. Good for 14 days. Paint, filler and cleaning up are included.';
+  $('wr-list').innerHTML = [['Deposit today', deposit()], ['When the job is done', left], ['Total', fixed]].map(([n, c]) => '<li><span>' + n + '</span><span>' + big(c) + '</span></li>').join('');
+  $('dep-title').textContent = 'Deposit: ' + big(deposit());
+  later(3 * DAY, 'chase', 'Q4', 'colour email', () => send('Q4', 'f1'));
+  later(10 * DAY, 'chase', 'Q4', 'quote ending email', () => send('Q4', 'f2'));
+  later(14 * DAY, 'chase', 'Q4', 'quote ends', () => { setStage('Lost'); log('Q4', 'Quote ended. Reminder set for next spring'); });
+}
+$('dep').onsubmit = e => {
+  e.preventDefault();
+  if ($('d-no').checked) { $('d-msg').textContent = 'The card was declined and nothing was charged. Choose the other test card to continue.'; addTag('status:payment-failed'); send('PAY', 'failed'); return; }
+  $('d-msg').textContent = ''; paid = true; crm.tags = crm.tags.filter(t => t !== 'status:payment-failed');
+  stopGroup('chase', 'the deposit is paid'); log('PAY', 'Payment received: ' + big(deposit())); setStage('Deposit paid'); addTag('status:customer'); send('Q5', 'dep');
+  later(6 * DAY, 'job', 'Q5', 'get-ready email', () => send('Q5', 'prep'));
+  later(10 * DAY, 'job', 'Q5', 'job finished', finishJob);
+  $('d-text').textContent = 'Deposit received. We start in one week, at 8 in the morning. The balance is ' + big(left) + '.'; go('done');
+};
+function finishJob() { stopGroup('job', 'the job is done'); setStage('Job done'); send('Q5', 'final'); }
+showEstimate();
+start();
+}
+</script>
+<script type="module">
+// If the page updates while someone is typing, put their text back
+const hot = self.claude?.hot, boxes = () => [...document.querySelectorAll('input[id]:not([type=radio]):not([type=checkbox])')];
+hot?.snapshot?.(() => boxes().filter(b => b.value).map(b => [b.id, b.value]));
+hot?.ready?.(saved => { if (Array.isArray(saved)) for (const [id, v] of saved) { const b = document.getElementById(id); if (b && !b.value) b.value = v; } });
+</script>
+</body></html>

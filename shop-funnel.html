@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dapithapon shop funnel</title><meta name="claude:search" content="A working sample sales funnel for a made-up shop selling handwoven picnic mats. Visitors view the product, check out with an order bump, see an upsell and downsell, and watch the CRM, emails and cart recovery react in a back-end panel. Dusk colours, bold script lettering, e-commerce funnel demo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Shrikhand&display=swap">
+<style>
+:root{--bg:#fff;--ink:#3a1026;--hot:#c2255c;--on:#fff;--focus:#0f6e6e;--bad:#a3122f;--disp:Shrikhand,Georgia,serif;--w:400;--body:Figtree,system-ui,sans-serif;--r:10px}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+:root{color-scheme:light}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip;padding-bottom:140px}
+h1,h2,h3{font-family:var(--disp);font-weight:var(--w);line-height:1.08;margin:0 0 .5em;text-wrap:balance}h1{font-size:clamp(34px,6.4vw,58px)}h2{font-size:clamp(27px,4vw,40px)}h3{font-size:21px}
+p{margin:0 0 1em;max-width:62ch}svg{display:block}.band{padding:clamp(36px,6vw,76px) max(5vw,18px)}.in{max-width:1120px;margin:auto}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:clamp(24px,5vw,60px);align-items:start}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px max(5vw,18px)}.top b{font:var(--w) 23px var(--disp)}
+button,.btn{font:600 16px var(--body);min-height:46px;padding:10px 20px;border:0;border-radius:var(--r);background:var(--hot);color:var(--on);cursor:pointer}button:hover{filter:brightness(1.08)}button.quiet{background:transparent;color:inherit;text-decoration:underline;text-underline-offset:4px;padding-inline:6px}:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+label{display:block;font-weight:600;margin:0 0 14px}input:not([type=checkbox]):not([type=radio]),select{display:block;width:100%;font:16px var(--body);min-height:48px;margin-top:5px;padding:10px 13px;border:1.5px solid var(--ink);border-radius:var(--r);background:#fff;color:#1b1b1b}label.row{display:flex;gap:12px;align-items:flex-start;font-weight:400}label.row input{width:22px;height:22px;flex:none;margin:2px 0;accent-color:var(--hot)}
+.err{color:var(--bad);font-weight:600}.sum{list-style:none;margin:0 0 18px;padding:0}.sum li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}.sum li:last-child{font-weight:700;font-size:20px;border:0}
+.note{font-size:14px;margin:0;max-width:none}footer.band{padding-block:34px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>.hero{background:#f26b3a;color:#3a1026;position:relative}.hero .band{padding-bottom:0}.hero p{font-size:19px}.hero svg{width:100%;height:auto;min-height:300px}.price{font-size:26px;font-weight:700}</style>
+<header class="top" style="background:#f26b3a"><b>Dapithapon</b><button class="quiet" type="button" data-go="product">The mat</button></header>
+
+<main data-view="product">
+<section class="hero"><div class="band"><div class="in"><h1>Stay until the lights come on.</h1><p>The Sunset Mat is a handwoven banig, big enough for two people, one dog and too much food.</p><p class="price">$68</p><button type="button" data-go="checkout">Buy the Sunset Mat</button></div></div>
+<svg viewBox="0 0 1200 430" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A woven mat on a hill at sunset by the sea">
+<defs><pattern id="wv" width="48" height="48" patternUnits="userSpaceOnUse" patternTransform="scale(1.25 .55) rotate(45)"><path fill="#f2b632" d="M0 0h48v48H0z"/><path fill="#c2255c" d="M0 0h24v24H0zM24 24h24v24H24z"/><path fill="#0f6e6e" d="M8 8h8v8H8zM32 32h8v8h-8z"/><path stroke="#3a1026" stroke-opacity=".25" stroke-width="1.5" d="M0 6h48M0 12h48M0 18h48M0 30h48M0 36h48M0 42h48"/></pattern></defs>
+<circle cx="850" cy="205" r="150" fill="#ffd27a"/><path fill="#d94d38" d="M0 150q150-40 300-6t330-4 570 2v60H0z" opacity=".55"/><path fill="#7a1f4a" d="M0 212h1200v80H0z"/><path stroke="#ffd27a" stroke-width="6" stroke-linecap="round" d="M770 232h170M800 250h120M740 268h190"/><path fill="#5a1738" d="M0 220l120-62 130 40 90-26 150 56H0z"/>
+<path fill="#3a1026" d="M0 300q320-70 640-24t560-6v160H0z"/><path fill="url(#wv)" d="M390 312h400l170 104H250z"/><path fill="#3a1026" opacity=".22" d="M390 312h110L395 416H250z"/><path fill="none" stroke="#ffe7b0" stroke-width="5" d="M390 312h400l170 104H250z"/>
+<ellipse cx="705" cy="352" rx="60" ry="16" fill="#26091a" opacity=".5"/><path fill="#e9a45c" d="M650 300h104l-10 50h-84z"/><path fill="#c67e3b" d="M716 300h38l-10 50h-34z"/><path fill="none" stroke="#e9a45c" stroke-width="8" d="M664 302q38-62 76 0"/><circle cx="560" cy="362" r="19" fill="#ffd27a"/><circle cx="592" cy="370" r="15" fill="#f26b3a"/><path stroke="#26091a" stroke-width="5" d="M1060 420q-6-120 26-250"/><path fill="none" stroke="#26091a" stroke-width="13" stroke-linecap="round" d="M1086 170q-60-34-104 14M1086 170q-34-60-84-52M1086 170q48-58 98-24M1086 170q62-16 86 42"/></svg></section>
+<section class="band"><div class="in two"><div><h2>Rolls up in ten seconds</h2><p>The weave is flat and smooth, so sand shakes off and crumbs have nowhere to hide. Roll it, tie it, walk home.</p><p>Banig are woven by hand across the Philippines. Dapithapon is the Tagalog word for dusk.</p></div><ul class="sum"><li><span>Size</span><span>150 × 200 cm</span></li><li><span>Weight</span><span>1.4 kg</span></li><li><span>Care</span><span>Damp cloth, dry in shade</span></li><li><span>Packed in</span><span>2 working days</span></li><li><span>Returns</span><span>30 days</span></li></ul></div></section>
+<section class="band" style="background:#0f6e6e;color:#fff"><div class="in two"><div><h2>First mat? Take 10% off</h2><p>We send the code, two short stories about how the mats are made, and then we stop.</p></div><form id="join"><label>Email<input id="join-email" type="email" required autocomplete="email"></label><button>Send me the code</button><p id="join-ok" role="status" style="margin-top:12px"></p></form></div></section>
+<section class="band"><div class="in two"><div><h3>Will rain ruin it?</h3><p>A few drops, no. A soaking, yes. Dry it flat in the shade and don't store it damp.</p></div><div><h3>Does it scratch?</h3><p>The weave starts firm and softens as you use it. Bare legs are fine.</p></div><div><h3>Can I send it back?</h3><p>Yes, within 30 days, as long as it hasn't been left in the rain.</p></div></div></section>
+</main>
+
+<main data-view="checkout" hidden class="band"><div class="in two"><div><h1>Checkout</h1>
+<form id="who"><label>First name<input id="c-name" required autocomplete="given-name"></label><label>Email<input id="c-email" type="email" required autocomplete="email"></label><label>Delivery city<input id="c-city" required autocomplete="address-level2"></label><button>Continue to payment</button><p class="note" style="margin-top:14px">Any details work. They stay on this page.</p></form>
+<form id="pay" hidden><label class="row" style="background:#ffe7b0;padding:16px;border-radius:10px"><input id="bump" type="checkbox"><span><b>Add the care kit for $12.</b> A soft brush and a cotton storage bag, packed with your mat.</span></label>
+<label>Discount code<input id="code" autocomplete="off"></label><p id="code-msg" role="status"></p>
+<fieldset style="border:0;padding:0;margin:0 0 18px"><legend style="font-weight:600;margin-bottom:8px">Test card</legend><label class="row"><input id="card-ok" type="radio" name="card" checked><span>Card that works</span></label><label class="row"><input id="card-no" type="radio" name="card"><span>Card that gets declined</span></label></fieldset>
+<button id="pay-btn">Pay</button><p id="pay-msg" class="err" role="alert" style="margin-top:12px"></p></form></div>
+<div style="background:#3a1026;color:#fff;padding:26px;border-radius:14px"><h3>Your order</h3><ul class="sum" id="sum1"></ul><p class="note">Stop here, then press Skip in the bar below to see the cart recovery emails.</p></div></div></main>
+
+<main data-view="upsell" hidden class="band" style="background:#f2b632;min-height:80vh"><div class="in"><p>Your order is paid. One thing before we pack it.</p><h1>Send a second mat to someone who's always late.</h1><p>Same mat, same box, no extra shipping. $54 in place of $68. It goes on the card you just used.</p><button type="button" id="up-yes">Add a second mat for $54</button> <button type="button" class="quiet" id="up-no">No thanks</button></div></main>
+<main data-view="downsell" hidden class="band" style="background:#0f6e6e;color:#fff;min-height:80vh"><div class="in"><h1>Just the strap, then?</h1><p>A woven shoulder strap that holds the rolled mat, so your hands stay free for the food. $18.</p><button type="button" id="down-yes">Add the strap for $18</button> <button type="button" class="quiet" id="down-no">No thanks, finish my order</button></div></main>
+<main data-view="thanks" hidden class="band"><div class="in two"><div><h1>Someone is rolling up your mat.</h1><p id="thanks-text"></p><p>Open the back end to ship the order, or press Skip to jump to the next message.</p><button type="button" data-go="product">Back to the shop</button></div><div style="background:#ffe7b0;padding:26px;border-radius:14px"><h3>What you ordered</h3><ul class="sum" id="sum2"></ul></div></div></main>
+<footer class="band" style="background:#3a1026;color:#fff"><p class="note">Sample funnel for a made-up shop, built by Raf Inocentes. Nothing is for sale and no payment is taken.</p><p style="margin:14px 0 0"><a href="index.html#work" style="color:inherit">Back to my portfolio</a></p></footer>
+
+<style>
+#be{position:fixed;inset:auto 0 0;z-index:9;background:#16181d;color:#f3f3f0;font:15px/1.45 var(--body);max-height:86vh;display:flex;flex-direction:column}
+.bar{display:flex;gap:10px;align-items:center;padding:10px max(4vw,14px)}.bar p{flex:1;margin:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:none}
+#be button{font-size:14px;min-height:44px;padding:8px 14px;background:#f3f3f0;color:#16181d;border-radius:6px;white-space:nowrap}#be #be-skip{background:#ffd34d}#be #be-skip:disabled{background:#3a3d45;color:#c4c6cc;cursor:default;filter:none}
+#be-body{overflow:auto;padding:4px max(4vw,14px) 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:24px}#be h3{font:600 17px var(--body);margin:14px 0 8px}
+#be-stages,#be-log{list-style:none;margin:0;padding:0}#be-stages{display:flex;flex-wrap:wrap;gap:6px}#be-stages li{padding:5px 10px;border-radius:5px;background:#2a2d35}#be-stages [aria-current]{background:#ffd34d;color:#16181d;font-weight:700}
+#be-tags span{display:inline-block;margin:0 6px 6px 0;padding:3px 9px;border:1px solid #6d717c;border-radius:5px}#be-acts{display:flex;flex-wrap:wrap;gap:8px}
+#be-log li{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:8px 0;border-top:1px solid #343741}#be-log b{color:#ffd34d}#be small{display:block;color:#b9bcc5;font-size:13px;font-weight:400}
+#be details{border-top:1px solid #343741;padding:8px 0}#be summary{cursor:pointer;font-weight:600;min-height:44px}#be details p{margin:10px 0}
+#chat-open{position:fixed;right:16px;bottom:82px;z-index:7;box-shadow:0 3px 12px #0004}#chat{position:fixed;right:16px;bottom:140px;z-index:8;width:min(350px,calc(100vw - 32px));max-height:min(480px,calc(100vh - 170px));background:#fff;color:#1b1b1b;border-radius:14px;box-shadow:0 10px 40px #0006;padding:14px;display:flex;flex-direction:column;gap:10px}
+#chat header{display:flex;justify-content:space-between;align-items:center;font-weight:700}#chat header button{background:none;color:#1b1b1b;padding:4px 8px}#chat-log{overflow:auto;min-height:90px;display:flex;flex-direction:column;gap:8px}#chat-log p{margin:0;padding:9px 12px;border-radius:12px;background:#ececec;font-size:15px;max-width:88%}#chat-log .me{align-self:flex-end;background:#1b1b1b;color:#fff}
+#chat-chips{display:flex;flex-wrap:wrap;gap:6px}#chat-chips button{font-size:14px;min-height:44px;padding:6px 11px;background:#ececec;color:#1b1b1b}#chat-form{display:flex;gap:8px}#chat-form input{margin:0;flex:1}
+@media(max-width:560px){.bar p{display:none}.bar button{flex:1}}
+</style>
+<button id="chat-open" type="button">Ask a question</button>
+<section id="chat" hidden aria-label="Chat"><header>Dapithapon helper<button id="chat-close" type="button">Close</button></header><div id="chat-log" aria-live="polite"></div><div id="chat-chips"></div><form id="chat-form"><input id="chat-text" aria-label="Your question" placeholder="Type a question" autocomplete="off"><button>Send</button></form></section>
+<aside id="be" aria-label="Back end"><div class="bar"><p id="be-last"></p><button id="be-skip" type="button"></button><button id="be-open" type="button" aria-expanded="false">See back end</button></div>
+<div id="be-body" hidden><div><h3>Pipeline</h3><ul id="be-stages"></ul><h3>Contact tags</h3><div id="be-tags"></div><h3>What the owner can do</h3><div id="be-acts"></div><h3>Clock</h3><p><span id="be-clock"></span>. <span id="be-next"></span>.</p><p class="note">Demo only. No real email, text or payment is sent.</p></div><div><h3>Messages sent</h3><div id="be-inbox"></div></div><div><h3>Automation log</h3><ul id="be-log"></ul></div></div></aside>
+<script>
+{
+// ENGINE: a small pretend CRM that all three funnels share.
+// Nothing leaves this page. No email, text or payment is real.
+
+const $ = id => document.getElementById(id);          // short way to find an element
+const DAY = 1440;                                      // minutes in one day
+const crm = { clock: 0, stage: '', tags: [], log: [], inbox: [], queue: [], contact: {} };
+
+// Turn typed text into safe text before it joins the page
+const safe = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// Work in cents, so 0.1 + 0.2 never goes wrong
+const money = cents => '$' + (cents / 100).toFixed(cents % 100 ? 2 : 0);
+
+// "Day 2, 3h" style clock
+function when(mins) {
+  const d = Math.floor(mins / DAY), h = Math.floor(mins % DAY / 60), m = Math.floor(mins % 60);
+  return 'Day ' + d + (h ? ', ' + h + 'h' : '') + (m ? ' ' + m + 'm' : '');
+}
+function span(mins) {
+  if (mins < 60) return Math.round(mins) + ' min';
+  if (mins < DAY) return Math.round(mins / 60) + ' h';
+  const d = Math.round(mins / DAY);
+  return d + (d === 1 ? ' day' : ' days');
+}
+
+function log(flow, text) { crm.log.unshift({ at: crm.clock, flow, text }); draw(); }
+function setStage(name) { if (crm.stage !== name) { crm.stage = name; log('CRM', 'Deal moved to ' + name); } }
+function addTag(tag) { if (!crm.tags.includes(tag)) { crm.tags.push(tag); draw(); } }
+
+// Send a pretend message. FUNNEL.mail holds the copy; the text is a function so it can use the contact's name.
+function send(flow, key) {
+  const m = FUNNEL.mail[key];
+  crm.inbox.unshift({ at: crm.clock, kind: m.kind || 'Email', to: m.to || 'Customer', subject: m.subject, body: m.body(), cta: m.cta, act: m.act });
+  log(flow, (m.kind || 'Email') + ' sent' + (m.to ? ' to ' + m.to : '') + ': ' + m.subject);
+}
+
+// Put a step in the waiting line. group lets us cancel a whole sequence later.
+function later(mins, group, flow, label, run) {
+  crm.queue.push({ at: crm.clock + mins, group, flow, label, run });
+  crm.queue.sort((a, b) => a.at - b.at);
+  draw();
+}
+function stopGroup(group, why) {
+  const before = crm.queue.length;
+  crm.queue = crm.queue.filter(q => q.group !== group);
+  const n = before - crm.queue.length;
+  if (n) log('STOP', n + (n === 1 ? ' waiting step' : ' waiting steps') + ' cancelled: ' + why);
+}
+// Jump the clock to the next waiting step and run it
+function skipAhead() {
+  const next = crm.queue.shift();
+  if (!next) return;
+  crm.clock = Math.max(crm.clock, next.at);
+  next.run();
+  draw();
+}
+
+// Show one page of the funnel and hide the others
+function go(view) {
+  document.querySelectorAll('[data-view]').forEach(v => v.hidden = v.dataset.view !== view);
+  window.scrollTo(0, 0);
+  if (FUNNEL.onView) FUNNEL.onView(view);
+}
+
+// ---- The back-end panel ----
+function draw() {
+  if (!$('be-last')) return;
+  const next = crm.queue[0], last = crm.log[0];
+  $('be-last').textContent = last ? last.text : 'Waiting for the first lead';
+  $('be-skip').disabled = !next;
+  $('be-skip').textContent = next ? 'Skip ' + span(next.at - crm.clock) : 'Nothing waiting';
+  $('be-next').textContent = next ? 'Next: ' + next.label : 'No steps are waiting';
+  $('be-clock').textContent = when(crm.clock);
+  $('be-stages').innerHTML = FUNNEL.stages.map(s => '<li' + (s === crm.stage ? ' aria-current="step"' : '') + '>' + safe(s) + '</li>').join('');
+  $('be-tags').innerHTML = crm.tags.map(t => '<span>' + safe(t) + '</span>').join('') || 'No tags yet';
+  $('be-log').innerHTML = crm.log.slice(0, 40).map(l => '<li><b>' + safe(l.flow) + '</b><span>' + safe(l.text) + '<small>' + when(l.at) + '</small></span></li>').join('') || '<li><span>Use the funnel and each step shows up here.</span></li>';
+  $('be-inbox').innerHTML = crm.inbox.map((m, i) => '<details' + (i ? '' : ' open') + '><summary>' + safe(m.subject) + '<small>' + safe(m.kind) + ' to ' + safe(m.to) + ', ' + when(m.at) + '</small></summary><p>' + safe(m.body).replace(/\n/g, '<br>') + '</p>' + (m.cta ? '<button type="button" data-mail="' + i + '">' + safe(m.cta) + '</button>' : '') + '</details>').join('') || '<p>No messages yet.</p>';
+  const acts = (FUNNEL.actions || []).filter(a => a.show());
+  $('be-acts').innerHTML = acts.map(a => '<button type="button" data-act="' + FUNNEL.actions.indexOf(a) + '">' + safe(a.label) + '</button>').join('') || 'Nothing for the owner to do right now.';
+}
+function openPanel(open) {
+  $('be').classList.toggle('open', open);
+  $('be-body').hidden = !open;
+  $('be-open').textContent = open ? 'Close' : 'See back end';
+  $('be-open').setAttribute('aria-expanded', open);
+}
+
+// ---- The chat helper: matches keywords, so it can never invent an answer ----
+function say(who, text) {
+  const p = document.createElement('p');
+  p.className = who; p.textContent = text;
+  $('chat-log').append(p);
+  $('chat-log').scrollTop = 1e6;
+}
+function ask(text) {
+  say('me', text);
+  const hit = FUNNEL.bot.find(b => b.match.test(text)) || FUNNEL.botFallback;
+  say('bot', hit.answer);
+  log('BOT', hit.handoff ? 'Chat passed to a person, task due in 15 minutes' : 'Bot answered a question');
+  if (hit.handoff) addTag('status:needs-human');
+}
+
+// ---- Wire everything up ----
+document.addEventListener('click', e => {
+  const b = e.target.closest('button,a');
+  if (!b) return;
+  if (b.dataset.go) { e.preventDefault(); go(b.dataset.go); }
+  if (b.dataset.mail) { const m = crm.inbox[b.dataset.mail]; openPanel(false); m.act(); }
+  if (b.dataset.act) { FUNNEL.actions[b.dataset.act].run(); draw(); }
+  if (b.dataset.ask) ask(b.dataset.ask);
+});
+function start() {
+  $('be-open').onclick = () => openPanel($('be-body').hidden);
+  $('be-skip').onclick = skipAhead;
+  $('chat-open').onclick = () => { const c = $('chat'); c.hidden = !c.hidden; if (!$('chat-log').children.length) say('bot', FUNNEL.botHello); };
+  $('chat-close').onclick = () => $('chat').hidden = true;
+  $('chat-form').onsubmit = e => { e.preventDefault(); const v = $('chat-text').value.trim(); if (v) ask(v); $('chat-text').value = ''; };
+  $('chat-chips').innerHTML = FUNNEL.chips.map(c => '<button type="button" data-ask="' + safe(c) + '">' + safe(c) + '</button>').join('');
+  draw();
+}
+
+// SHOP FUNNEL
+// The order lives in one object. Every price is in cents.
+const PRICE = { mat: 6800, bump: 1200, second: 5400, strap: 1800 };
+const order = { bump: false, second: false, strap: false, code: '', paid: false };
+const codes = { WELCOME10: { ready: false, ends: Infinity }, DUSK10: { ready: false, ends: 0 } };
+const first = () => crm.contact.name || 'there';
+
+// Work out every line of the order, then add them up
+function orderLines() {
+  const lines = [['Sunset Mat', PRICE.mat]];
+  if (order.bump) lines.push(['Care kit', PRICE.bump]);
+  if (order.code) lines.push(['Code ' + order.code, -Math.round((PRICE.mat + (order.bump ? PRICE.bump : 0)) * 0.1)]);
+  if (order.second) lines.push(['Second mat', PRICE.second]);
+  if (order.strap) lines.push(['Carry strap', PRICE.strap]);
+  return lines;
+}
+const total = () => orderLines().reduce((sum, line) => sum + line[1], 0);
+function showOrder() {
+  const html = orderLines().map(([n, c]) => '<li><span>' + n + '</span><span>' + (c < 0 ? '−' + money(-c) : money(c)) + '</span></li>').join('') + '<li><span>Total</span><span>' + money(total()) + '</span></li>';
+  $('sum1').innerHTML = $('sum2').innerHTML = html;
+  $('pay-btn').textContent = 'Pay ' + money(total());
+}
+
+const FUNNEL = {
+  stages: ['Checkout started', 'Paid', 'Packed', 'Shipped', 'Delivered', 'Refund or issue'],
+  mail: {
+    welcome: { subject: 'Your 10% code', body: () => 'Use WELCOME10 at checkout. It works on your first order.\n\nTomorrow: how a flat leaf becomes a mat.', cta: 'Use my code', act: () => go(order.paid ? 'thanks' : 'checkout') },
+    story: { subject: 'How a leaf becomes a mat', body: () => 'Cut, dried, flattened, dyed, then woven by hand from one corner to the other. The corner is the hard part.', cta: 'See the mat', act: () => go('product') },
+    cart1: { subject: 'Your mat is still here', body: () => 'Hi ' + first() + ',\n\nYou got as far as the checkout. If something went wrong with the page, reply and we will sort it out.', cta: 'Finish my order', act: () => go('checkout') },
+    cart2: { subject: 'What people ask before buying', body: () => 'Does it fold? It rolls. Does it scratch? It softens with use. Can I send it back? Yes, within 30 days.', cta: 'Finish my order', act: () => go('checkout') },
+    cart3: { subject: "10% off, then we'll leave you alone", body: () => 'DUSK10 works for the next 24 hours. After that the code ends and so do these emails.', cta: 'Use my code', act: () => go('checkout') },
+    receipt: { subject: 'Someone is rolling up your mat', body: () => 'Thanks, ' + first() + '. We pack within two working days and send tracking when it leaves.' },
+    failed: { subject: "Your card didn't go through", body: () => 'Nothing was charged. It is often a typing slip or a bank check. Your order is saved.', cta: 'Try again', act: () => go('checkout') },
+    shipped: { subject: 'Your mat is on its way', body: () => 'It left us today and should reach ' + (crm.contact.city || 'you') + ' in about four days.' },
+    review: { subject: 'Has it seen grass yet?', body: () => 'Your mat has had a week to settle in. How is it? Good or bad, reply and tell us.' },
+    back: { subject: 'We made it in a new colour', body: () => 'Same weave, deeper blue. You get the first look because you already have the original.', cta: 'See the mat', act: () => go('product') },
+    refund: { subject: 'We got your refund request', body: () => 'A person will reply within one working day. We have paused all other emails.' }
+  },
+  actions: [
+    { label: 'Mark as packed', show: () => crm.stage === 'Paid', run: () => setStage('Packed') },
+    { label: 'Mark as shipped', show: () => crm.stage === 'Packed', run: ship },
+    { label: 'Customer asks for a refund', show: () => order.paid && crm.stage !== 'Refund or issue', run: () => {
+      setStage('Refund or issue'); stopGroup('care', 'refund requested'); addTag('status:refund'); send('E8', 'refund'); log('E8', 'Task created for the owner'); } }
+  ],
+  chips: ['How big is it?', 'How long is shipping?', 'Can I return it?'],
+  botHello: 'Hi! I am the automated shop helper. Ask me about size, care, shipping or returns.',
+  bot: [
+    { match: /refund|damag|broken|angry|person|human/i, handoff: true, answer: 'I am passing this to a person now. They will reply within 15 minutes in shop hours.' },
+    { match: /big|size|large|weigh|dimension/i, answer: 'It is 150 by 200 cm and weighs 1.4 kg. Two adults fit with room for food.' },
+    { match: /ship|deliver|long|arrive/i, answer: 'We pack within 2 working days and email tracking as soon as it leaves.' },
+    { match: /return|send it back|exchange/i, answer: 'Yes, within 30 days, as long as it has not been left in the rain.' },
+    { match: /clean|wash|care|rain|wet/i, answer: 'Wipe with a damp cloth and dry it flat in the shade.' },
+    { match: /price|cost|much|discount|code/i, answer: 'The mat is $68. Join the email list on the product page for 10% off your first order.' }
+  ],
+  botFallback: { handoff: true, answer: 'I do not know that one, so I will not guess. I have asked a person to reply.' },
+  onView: v => { showOrder(); if (v === 'checkout' && order.paid) go('thanks'); }
+};
+
+function ship() {
+  setStage('Shipped'); send('E4', 'shipped');
+  later(4 * DAY, 'care', 'E5', 'marked delivered', () => {
+    setStage('Delivered');
+    later(7 * DAY, 'care', 'E5', 'review request', () => send('E5', 'review'));
+    later(56 * DAY, 'care', 'E6', 'new design email', () => send('E6', 'back'));
+  });
+}
+
+$('join').onsubmit = e => {
+  e.preventDefault(); if (codes.WELCOME10.ready) return;
+  codes.WELCOME10.ready = true; addTag('source:popup'); send('E1', 'welcome');
+  $('join-ok').textContent = 'Sent. Your code is WELCOME10.';
+  later(DAY, 'story', 'E1', 'story email', () => send('E1', 'story'));
+};
+// Step 1 saves the contact first. That is what makes cart recovery possible.
+$('who').onsubmit = e => {
+  e.preventDefault();
+  crm.contact = { name: $('c-name').value.trim(), email: $('c-email').value.trim(), city: $('c-city').value.trim() };
+  $('who').hidden = true; $('pay').hidden = false;
+  setStage('Checkout started');
+  later(60, 'cart', 'E2', 'first cart email', () => send('E2', 'cart1'));
+  later(DAY, 'cart', 'E2', 'second cart email', () => send('E2', 'cart2'));
+  later(2 * DAY, 'cart', 'E2', 'last cart email with a code', () => { codes.DUSK10 = { ready: true, ends: crm.clock + DAY }; send('E2', 'cart3'); });
+};
+$('bump').onchange = e => { order.bump = e.target.checked; showOrder(); };
+$('code').onchange = checkCode;
+function checkCode() {
+  const typed = $('code').value.trim().toUpperCase(), c = codes[typed];
+  const good = c && c.ready && crm.clock <= c.ends;
+  order.code = good ? typed : '';
+  $('code-msg').textContent = !typed ? '' : good ? '10% off added.' : c && c.ready ? 'That code has ended.' : 'That code is not active.';
+  showOrder();
+}
+$('pay').onsubmit = e => {
+  e.preventDefault(); checkCode();
+  if ($('card-no').checked) {
+    $('pay-msg').textContent = 'The card was declined and nothing was charged. Choose the other test card to continue.';
+    addTag('status:payment-failed'); send('E7', 'failed'); return;
+  }
+  $('pay-msg').textContent = ''; order.paid = true;
+  crm.tags = crm.tags.filter(t => t !== 'status:payment-failed');
+  setStage('Paid'); addTag('status:customer'); addTag('product:sunset-mat');
+  stopGroup('cart', 'the order is paid'); stopGroup('story', 'the order is paid');
+  log('PAY', 'Payment received: ' + money(total()));
+  go('upsell');
+};
+function finish(item, price) {
+  if (item) { order[item] = true; log('PAY', 'One-click add-on: ' + money(price)); }
+  $('thanks-text').textContent = 'Thanks, ' + first() + '. It ships to ' + crm.contact.city + ' within two working days.';
+  send('E3', 'receipt'); log('E3', 'Packing team alerted'); go('thanks');
+}
+$('up-yes').onclick = () => finish('second', PRICE.second);
+$('up-no').onclick = () => go('downsell');
+$('down-yes').onclick = () => finish('strap', PRICE.strap);
+$('down-no').onclick = () => finish();
+showOrder();
+start();
+}
+</script>
+<script type="module">
+// If the page updates while someone is typing, put their text back
+const hot = self.claude?.hot, boxes = () => [...document.querySelectorAll('input[id]:not([type=radio]):not([type=checkbox])')];
+hot?.snapshot?.(() => boxes().filter(b => b.value).map(b => [b.id, b.value]));
+hot?.ready?.(saved => { if (Array.isArray(saved)) for (const [id, v] of saved) { const b = document.getElementById(id); if (b && !b.value) b.value = v; } });
+</script>
+</body></html>

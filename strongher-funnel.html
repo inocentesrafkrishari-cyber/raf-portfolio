@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StrongHer Fitness funnel</title><meta name="claude:search" content="A working sample coaching funnel for a home fitness program for busy moms. Visitors get a free 7-day plan, book a discovery call and enroll with one payment or three. A back-end panel shows the emails, no-show rescue, failed payment follow-up and pipeline. Bold coral and cobalt living room illustration, lead generation funnel demo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Outfit:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#fff;--ink:#1c1b4b;--hot:#2340d9;--on:#fff;--focus:#1c1b4b;--bad:#a3122f;--disp:"Dela Gothic One",Impact,sans-serif;--w:400;--body:Outfit,system-ui,sans-serif;--r:24px}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+:root{color-scheme:light}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip;padding-bottom:140px}
+h1,h2,h3{font-family:var(--disp);font-weight:var(--w);line-height:1.08;margin:0 0 .5em;text-wrap:balance}h1{font-size:clamp(34px,6.4vw,58px)}h2{font-size:clamp(27px,4vw,40px)}h3{font-size:21px}
+p{margin:0 0 1em;max-width:62ch}svg{display:block}.band{padding:clamp(36px,6vw,76px) max(5vw,18px)}.in{max-width:1120px;margin:auto}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:clamp(24px,5vw,60px);align-items:start}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px max(5vw,18px)}.top b{font:var(--w) 23px var(--disp)}
+button,.btn{font:600 16px var(--body);min-height:46px;padding:10px 20px;border:0;border-radius:var(--r);background:var(--hot);color:var(--on);cursor:pointer}button:hover{filter:brightness(1.08)}button.quiet{background:transparent;color:inherit;text-decoration:underline;text-underline-offset:4px;padding-inline:6px}:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+label{display:block;font-weight:600;margin:0 0 14px}input:not([type=checkbox]):not([type=radio]),select{display:block;width:100%;font:16px var(--body);min-height:48px;margin-top:5px;padding:10px 13px;border:1.5px solid var(--ink);border-radius:var(--r);background:#fff;color:#1b1b1b}label.row{display:flex;gap:12px;align-items:flex-start;font-weight:400}label.row input{width:22px;height:22px;flex:none;margin:2px 0;accent-color:var(--hot)}
+.err{color:var(--bad);font-weight:600}.sum{list-style:none;margin:0 0 18px;padding:0}.sum li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}.sum li:last-child{font-weight:700;font-size:20px;border:0}
+.note{font-size:14px;margin:0;max-width:none}footer.band{padding-block:34px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>.room{background:#ff9d8a}.room .band{padding-bottom:14px}.room p{font-size:19px}.room svg{width:100%;height:auto;min-height:290px}h1{font-size:clamp(31px,5.6vw,52px)}input:not([type=checkbox]):not([type=radio]),select{border-radius:12px}.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.days div{display:grid;gap:8px;align-content:start}.days [aria-pressed=true]{background:#ffd23f;color:#1c1b4b}.week{list-style:none;padding:0;margin:0;display:grid;gap:10px}.week li{display:grid;grid-template-columns:74px 1fr;gap:12px}.week b{font-weight:700}#timer{font:400 clamp(30px,6vw,46px) var(--disp);font-variant-numeric:tabular-nums}</style>
+<header class="top room"><b>StrongHer</b><button class="quiet" type="button" data-go="book">Book a call</button></header>
+<main data-view="guide">
+<section class="room"><div class="band"><div class="in two"><div><h1>Seven days. Your living room. No gym bag.</h1><p>A free home workout plan for moms with about ten minutes and one clear patch of floor.</p></div><form id="lead" style="background:#fff;padding:24px;border-radius:20px"><label>First name<input id="g-name" required autocomplete="given-name"></label><label>Email<input id="g-email" type="email" required autocomplete="email"></label><button>Send me the plan</button><p class="note" style="margin-top:12px">Five emails over ten days. Unsubscribe any time.</p></form></div></div>
+<svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A living room with a sofa, a blue exercise mat, trainers and toy blocks">
+<path fill="#e87a68" d="M0 250h1200v130H0z"/><path fill="#ffd23f" d="M470 26h210v170H470z"/><path fill="#fff" d="M484 40h84v64h-84zM582 40h84v64h-84zM484 116h84v66h-84zM582 116h84v66h-84z"/><path fill="#ffe7a0" d="M484 40h84v64l-84-30zM582 40h84v64l-84-40z"/>
+<rect x="70" y="130" width="330" height="110" rx="26" fill="#1c1b4b"/><rect x="50" y="176" width="56" height="102" rx="22" fill="#2b2a68"/><rect x="364" y="176" width="56" height="102" rx="22" fill="#2b2a68"/><rect x="100" y="206" width="270" height="62" rx="14" fill="#34338a"/><path stroke="#1c1b4b" stroke-width="4" d="M235 208v58"/><rect x="116" y="150" width="74" height="66" rx="12" fill="#ffd23f" transform="rotate(-10 150 180)"/>
+<path fill="#c95f50" d="M350 366h610l-70-86H440z"/><path fill="#2340d9" d="M350 354h570l-66-82H430z"/><path fill="none" stroke="#8fa0ff" stroke-width="4" d="M386 344h500l-50-62H444z"/><path fill="#1a2fa6" d="M854 272l66 82h34q22-6 14-28l-54-60q-22-10-60 6z"/><ellipse cx="948" cy="336" rx="16" ry="20" fill="#2340d9"/><ellipse cx="948" cy="336" rx="7" ry="9" fill="#1a2fa6"/>
+<g><path fill="#fff" d="M556 318q34-4 48-26l28 4q8 18 40 20 16 4 14 18H556z"/><path fill="#1c1b4b" d="M554 330h134v9H554z"/><path stroke="#ff5a4a" stroke-width="5" d="M602 304l16 8M592 311l14 8"/></g>
+<path fill="#ff5a4a" d="M1010 296h54v54h-54z"/><path fill="#c93b2e" d="M1064 296l14-12v54l-14 12z"/><path fill="#ff8b7e" d="M1010 296l14-12h54l-14 12z"/><path fill="#ffd23f" d="M1084 304h46v46h-46z"/><path fill="#d9ab17" d="M1130 304l12-10v46l-12 10z"/><path fill="#fff" d="M1032 238h48v48h-48z"/><path fill="#d8d8ea" d="M1080 238l12-10v48l-12 10z"/><text x="1056" y="272" font-family="Outfit,sans-serif" font-weight="700" font-size="28" fill="#2340d9" text-anchor="middle">B</text>
+<path fill="#1c1b4b" d="M820 246h54l-8-60h-38z"/><path fill="none" stroke="#2c7a54" stroke-width="12" stroke-linecap="round" d="M846 186q-6-70-54-84M848 186q2-86 22-116M850 186q14-54 60-62"/></svg></section>
+<section class="band"><div class="in two"><div><h2>What the week looks like</h2><p>Short on purpose. If a small person interrupts, that counts as your rest.</p></div><ul class="week"><li><b>Day 1</b><span>Squats to a chair, wall push-ups, short plank</span></li><li><b>Day 2</b><span>Walk, any speed, any company</span></li><li><b>Day 3</b><span>Legs and hips on the mat</span></li><li><b>Day 4</b><span>Rest, or stretch before bed</span></li><li><b>Day 5</b><span>Arms and back with a full water bottle</span></li><li><b>Day 6</b><span>Day 1 again, one more round</span></li><li><b>Day 7</b><span>Pick your favourite and repeat it</span></li></ul></div></section>
+</main>
+<main data-view="sent" hidden class="band"><div class="in"><h1>Check your inbox.</h1><p id="sent-text"></p><h2>Want help fitting it into your week?</h2><p>Talk with Coach Ashley for 30 minutes. It's free, and kids in the background are welcome.</p><button type="button" data-go="book">See open times</button></div></main>
+<main data-view="book" hidden class="band"><div class="in two"><div><h1>Thirty minutes with Ashley</h1><p>You'll talk about your week, your goal and whether the program fits. If it doesn't, she'll tell you.</p><div class="days" id="slots"></div></div><form id="bookform" style="background:#ffe7a0;padding:24px;border-radius:20px"><label>First name<input id="b-name" required autocomplete="given-name"></label><label>Email<input id="b-email" type="email" required autocomplete="email"></label><label>Phone, for reminders<input id="b-phone" type="tel" autocomplete="tel"></label><label>Main goal<select id="b-goal"><option>More energy</option><option>Get stronger</option><option>A routine that lasts</option><option>Lose weight</option></select></label><label class="row"><input id="b-sms" type="checkbox"><span>I agree to get appointment texts from StrongHer Fitness. Message and data rates may apply. Reply STOP to opt out.</span></label><button>Book my call</button><p id="b-msg" class="err" role="alert" style="margin-top:12px"></p></form></div></main>
+<main data-view="booked" hidden class="band room" style="min-height:80vh"><div class="in"><h1>You're booked.</h1><p id="booked-text"></p><p>Think of one thing you'd like to feel different in six weeks. That's all the homework.</p><p>Press Skip below to run the reminders. Then open the back end to choose how the call went.</p></div></main>
+<main data-view="enroll" hidden class="band"><div class="in two"><div><h1>Strong Mom, Strong Home</h1><p>Six weeks of short home workouts with Coach Ashley.</p><ul class="week"><li><b>Week 1</b><span>Find your ten minutes and learn the moves</span></li><li><b>Week 2</b><span>Build the habit, three sessions</span></li><li><b>Week 3</b><span>Stronger legs and hips</span></li><li><b>Week 4</b><span>Stronger back and arms</span></li><li><b>Week 5</b><span>Put it together, four sessions</span></li><li><b>Week 6</b><span>Your own plan for what comes next</span></li></ul><p style="margin-top:22px">You need a mat and a chair. If you're pregnant, injured or have a health condition, ask your doctor first.</p></div>
+<form id="enrollform" style="background:#ffe7a0;padding:24px;border-radius:20px"><div id="offer" hidden><p style="margin:0">15% off the full payment ends in</p><p id="timer" role="timer"></p></div><fieldset style="border:0;padding:0;margin:0 0 14px"><legend style="font-weight:600;margin-bottom:8px">How would you like to pay?</legend><label class="row"><input id="p-full" type="radio" name="plan" checked><span id="full-label">$200 once</span></label><label class="row"><input id="p-three" type="radio" name="plan"><span>$66.67 today, then two more payments two weeks apart</span></label></fieldset><fieldset style="border:0;padding:0;margin:0 0 14px"><legend style="font-weight:600;margin-bottom:8px">Test card</legend><label class="row"><input id="k-ok" type="radio" name="kcard" checked><span>Card that works</span></label><label class="row"><input id="k-no" type="radio" name="kcard"><span>Card that gets declined</span></label></fieldset><button id="enroll-btn">Pay $200</button><p id="k-msg" class="err" role="alert" style="margin-top:12px"></p></form></div></main>
+<main data-view="welcome" hidden class="band" style="background:#2340d9;color:#fff;min-height:80vh"><div class="in"><h1>You're in.</h1><p>Three things to do today:</p><label class="row"><input id="w1" type="checkbox"><span>Join the private group</span></label><label class="row"><input id="w2" type="checkbox"><span>Fill in the health form</span></label><label class="row"><input id="w3" type="checkbox"><span>Pick your workout days</span></label></div></main>
+<footer class="band" style="background:#1c1b4b;color:#fff"><p class="note">Sample funnel built by Raf Inocentes. Coach Ashley and the program are examples, and no payment is taken.</p><p style="margin:14px 0 0"><a href="index.html#work" style="color:inherit">Back to my portfolio</a></p></footer>
+
+<style>
+#be{position:fixed;inset:auto 0 0;z-index:9;background:#16181d;color:#f3f3f0;font:15px/1.45 var(--body);max-height:86vh;display:flex;flex-direction:column}
+.bar{display:flex;gap:10px;align-items:center;padding:10px max(4vw,14px)}.bar p{flex:1;margin:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:none}
+#be button{font-size:14px;min-height:44px;padding:8px 14px;background:#f3f3f0;color:#16181d;border-radius:6px;white-space:nowrap}#be #be-skip{background:#ffd34d}#be #be-skip:disabled{background:#3a3d45;color:#c4c6cc;cursor:default;filter:none}
+#be-body{overflow:auto;padding:4px max(4vw,14px) 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:24px}#be h3{font:600 17px var(--body);margin:14px 0 8px}
+#be-stages,#be-log{list-style:none;margin:0;padding:0}#be-stages{display:flex;flex-wrap:wrap;gap:6px}#be-stages li{padding:5px 10px;border-radius:5px;background:#2a2d35}#be-stages [aria-current]{background:#ffd34d;color:#16181d;font-weight:700}
+#be-tags span{display:inline-block;margin:0 6px 6px 0;padding:3px 9px;border:1px solid #6d717c;border-radius:5px}#be-acts{display:flex;flex-wrap:wrap;gap:8px}
+#be-log li{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:8px 0;border-top:1px solid #343741}#be-log b{color:#ffd34d}#be small{display:block;color:#b9bcc5;font-size:13px;font-weight:400}
+#be details{border-top:1px solid #343741;padding:8px 0}#be summary{cursor:pointer;font-weight:600;min-height:44px}#be details p{margin:10px 0}
+#chat-open{position:fixed;right:16px;bottom:82px;z-index:7;box-shadow:0 3px 12px #0004}#chat{position:fixed;right:16px;bottom:140px;z-index:8;width:min(350px,calc(100vw - 32px));max-height:min(480px,calc(100vh - 170px));background:#fff;color:#1b1b1b;border-radius:14px;box-shadow:0 10px 40px #0006;padding:14px;display:flex;flex-direction:column;gap:10px}
+#chat header{display:flex;justify-content:space-between;align-items:center;font-weight:700}#chat header button{background:none;color:#1b1b1b;padding:4px 8px}#chat-log{overflow:auto;min-height:90px;display:flex;flex-direction:column;gap:8px}#chat-log p{margin:0;padding:9px 12px;border-radius:12px;background:#ececec;font-size:15px;max-width:88%}#chat-log .me{align-self:flex-end;background:#1b1b1b;color:#fff}
+#chat-chips{display:flex;flex-wrap:wrap;gap:6px}#chat-chips button{font-size:14px;min-height:44px;padding:6px 11px;background:#ececec;color:#1b1b1b}#chat-form{display:flex;gap:8px}#chat-form input{margin:0;flex:1}
+@media(max-width:560px){.bar p{display:none}.bar button{flex:1}}
+</style>
+<button id="chat-open" type="button">Ask a question</button>
+<section id="chat" hidden aria-label="Chat"><header>Ashley's assistant<button id="chat-close" type="button">Close</button></header><div id="chat-log" aria-live="polite"></div><div id="chat-chips"></div><form id="chat-form"><input id="chat-text" aria-label="Your question" placeholder="Type a question" autocomplete="off"><button>Send</button></form></section>
+<aside id="be" aria-label="Back end"><div class="bar"><p id="be-last"></p><button id="be-skip" type="button"></button><button id="be-open" type="button" aria-expanded="false">See back end</button></div>
+<div id="be-body" hidden><div><h3>Pipeline</h3><ul id="be-stages"></ul><h3>Contact tags</h3><div id="be-tags"></div><h3>What the owner can do</h3><div id="be-acts"></div><h3>Clock</h3><p><span id="be-clock"></span>. <span id="be-next"></span>.</p><p class="note">Demo only. No real email, text or payment is sent.</p></div><div><h3>Messages sent</h3><div id="be-inbox"></div></div><div><h3>Automation log</h3><ul id="be-log"></ul></div></div></aside>
+<script>
+{
+// ENGINE: a small pretend CRM that all three funnels share.
+// Nothing leaves this page. No email, text or payment is real.
+
+const $ = id => document.getElementById(id);          // short way to find an element
+const DAY = 1440;                                      // minutes in one day
+const crm = { clock: 0, stage: '', tags: [], log: [], inbox: [], queue: [], contact: {} };
+
+// Turn typed text into safe text before it joins the page
+const safe = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// Work in cents, so 0.1 + 0.2 never goes wrong
+const money = cents => '$' + (cents / 100).toFixed(cents % 100 ? 2 : 0);
+
+// "Day 2, 3h" style clock
+function when(mins) {
+  const d = Math.floor(mins / DAY), h = Math.floor(mins % DAY / 60), m = Math.floor(mins % 60);
+  return 'Day ' + d + (h ? ', ' + h + 'h' : '') + (m ? ' ' + m + 'm' : '');
+}
+function span(mins) {
+  if (mins < 60) return Math.round(mins) + ' min';
+  if (mins < DAY) return Math.round(mins / 60) + ' h';
+  const d = Math.round(mins / DAY);
+  return d + (d === 1 ? ' day' : ' days');
+}
+
+function log(flow, text) { crm.log.unshift({ at: crm.clock, flow, text }); draw(); }
+function setStage(name) { if (crm.stage !== name) { crm.stage = name; log('CRM', 'Deal moved to ' + name); } }
+function addTag(tag) { if (!crm.tags.includes(tag)) { crm.tags.push(tag); draw(); } }
+
+// Send a pretend message. FUNNEL.mail holds the copy; the text is a function so it can use the contact's name.
+function send(flow, key) {
+  const m = FUNNEL.mail[key];
+  crm.inbox.unshift({ at: crm.clock, kind: m.kind || 'Email', to: m.to || 'Customer', subject: m.subject, body: m.body(), cta: m.cta, act: m.act });
+  log(flow, (m.kind || 'Email') + ' sent' + (m.to ? ' to ' + m.to : '') + ': ' + m.subject);
+}
+
+// Put a step in the waiting line. group lets us cancel a whole sequence later.
+function later(mins, group, flow, label, run) {
+  crm.queue.push({ at: crm.clock + mins, group, flow, label, run });
+  crm.queue.sort((a, b) => a.at - b.at);
+  draw();
+}
+function stopGroup(group, why) {
+  const before = crm.queue.length;
+  crm.queue = crm.queue.filter(q => q.group !== group);
+  const n = before - crm.queue.length;
+  if (n) log('STOP', n + (n === 1 ? ' waiting step' : ' waiting steps') + ' cancelled: ' + why);
+}
+// Jump the clock to the next waiting step and run it
+function skipAhead() {
+  const next = crm.queue.shift();
+  if (!next) return;
+  crm.clock = Math.max(crm.clock, next.at);
+  next.run();
+  draw();
+}
+
+// Show one page of the funnel and hide the others
+function go(view) {
+  document.querySelectorAll('[data-view]').forEach(v => v.hidden = v.dataset.view !== view);
+  window.scrollTo(0, 0);
+  if (FUNNEL.onView) FUNNEL.onView(view);
+}
+
+// ---- The back-end panel ----
+function draw() {
+  if (!$('be-last')) return;
+  const next = crm.queue[0], last = crm.log[0];
+  $('be-last').textContent = last ? last.text : 'Waiting for the first lead';
+  $('be-skip').disabled = !next;
+  $('be-skip').textContent = next ? 'Skip ' + span(next.at - crm.clock) : 'Nothing waiting';
+  $('be-next').textContent = next ? 'Next: ' + next.label : 'No steps are waiting';
+  $('be-clock').textContent = when(crm.clock);
+  $('be-stages').innerHTML = FUNNEL.stages.map(s => '<li' + (s === crm.stage ? ' aria-current="step"' : '') + '>' + safe(s) + '</li>').join('');
+  $('be-tags').innerHTML = crm.tags.map(t => '<span>' + safe(t) + '</span>').join('') || 'No tags yet';
+  $('be-log').innerHTML = crm.log.slice(0, 40).map(l => '<li><b>' + safe(l.flow) + '</b><span>' + safe(l.text) + '<small>' + when(l.at) + '</small></span></li>').join('') || '<li><span>Use the funnel and each step shows up here.</span></li>';
+  $('be-inbox').innerHTML = crm.inbox.map((m, i) => '<details' + (i ? '' : ' open') + '><summary>' + safe(m.subject) + '<small>' + safe(m.kind) + ' to ' + safe(m.to) + ', ' + when(m.at) + '</small></summary><p>' + safe(m.body).replace(/\n/g, '<br>') + '</p>' + (m.cta ? '<button type="button" data-mail="' + i + '">' + safe(m.cta) + '</button>' : '') + '</details>').join('') || '<p>No messages yet.</p>';
+  const acts = (FUNNEL.actions || []).filter(a => a.show());
+  $('be-acts').innerHTML = acts.map(a => '<button type="button" data-act="' + FUNNEL.actions.indexOf(a) + '">' + safe(a.label) + '</button>').join('') || 'Nothing for the owner to do right now.';
+}
+function openPanel(open) {
+  $('be').classList.toggle('open', open);
+  $('be-body').hidden = !open;
+  $('be-open').textContent = open ? 'Close' : 'See back end';
+  $('be-open').setAttribute('aria-expanded', open);
+}
+
+// ---- The chat helper: matches keywords, so it can never invent an answer ----
+function say(who, text) {
+  const p = document.createElement('p');
+  p.className = who; p.textContent = text;
+  $('chat-log').append(p);
+  $('chat-log').scrollTop = 1e6;
+}
+function ask(text) {
+  say('me', text);
+  const hit = FUNNEL.bot.find(b => b.match.test(text)) || FUNNEL.botFallback;
+  say('bot', hit.answer);
+  log('BOT', hit.handoff ? 'Chat passed to a person, task due in 15 minutes' : 'Bot answered a question');
+  if (hit.handoff) addTag('status:needs-human');
+}
+
+// ---- Wire everything up ----
+document.addEventListener('click', e => {
+  const b = e.target.closest('button,a');
+  if (!b) return;
+  if (b.dataset.go) { e.preventDefault(); go(b.dataset.go); }
+  if (b.dataset.mail) { const m = crm.inbox[b.dataset.mail]; openPanel(false); m.act(); }
+  if (b.dataset.act) { FUNNEL.actions[b.dataset.act].run(); draw(); }
+  if (b.dataset.ask) ask(b.dataset.ask);
+});
+function start() {
+  $('be-open').onclick = () => openPanel($('be-body').hidden);
+  $('be-skip').onclick = skipAhead;
+  $('chat-open').onclick = () => { const c = $('chat'); c.hidden = !c.hidden; if (!$('chat-log').children.length) say('bot', FUNNEL.botHello); };
+  $('chat-close').onclick = () => $('chat').hidden = true;
+  $('chat-form').onsubmit = e => { e.preventDefault(); const v = $('chat-text').value.trim(); if (v) ask(v); $('chat-text').value = ''; };
+  $('chat-chips').innerHTML = FUNNEL.chips.map(c => '<button type="button" data-ask="' + safe(c) + '">' + safe(c) + '</button>').join('');
+  draw();
+}
+
+// STRONGHER FITNESS FUNNEL
+let slots = [], picked = null, slotText = '', paid = false, couponEnds = 0;
+const first = () => crm.contact.name || 'there';
+const couponOn = () => couponEnds > Date.now() && crm.clock <= couponClock;
+let couponClock = 0;
+const fullPrice = () => couponOn() ? 17000 : 20000;   // $200, or $170 with 15% off
+
+const FUNNEL = {
+  stages: ['New lead', 'Engaged', 'Call booked', 'Call done', 'Offer sent', 'Enrolled', 'Lost'],
+  mail: {
+    e1: { subject: 'Your 7-day plan is inside', body: () => 'Hi ' + first() + ',\n\nDay 1 takes about ten minutes. Do it in whatever you are wearing.\n\nI will send a few short notes over the next ten days to help you use it.\n\nAshley', cta: 'Open the plan', act: () => go('guide') },
+    e2: { subject: 'Before the kids wake up', body: () => 'Tomorrow: 10 squats to a chair, 8 wall push-ups, 20 seconds of plank. Rest and repeat for ten minutes.\n\nReply and tell me the hardest part of working out right now.' },
+    e3: { subject: 'She started with one round', body: () => 'A real client story goes here, shared with her permission.', cta: 'Book a free call', act: () => go('book') },
+    e4: { subject: '"I don\'t have time"', body: () => 'You are right. An hour at the gym plus the drive is not happening. So the program does not ask for it.', cta: 'Pick a time', act: () => go('book') },
+    e5: { subject: 'Should I stop writing?', body: () => 'I have not seen you on my calendar, and that is fine. Keep the plan and use it later.', cta: 'Book a call', act: () => go('book') },
+    e6: { subject: "We're on", body: () => 'Your call is booked for ' + slotText + '.\n\nNeed another time? Use the button.', cta: 'Reschedule', act: () => go('book') },
+    e7: { subject: 'Talk soon', body: () => 'Your call starts in two hours. If the program does not fit, I will tell you.' },
+    t24: { kind: 'Text', subject: 'Your call is tomorrow', body: () => 'Hi ' + first() + ', your call with Coach Ashley is tomorrow: ' + slotText + '. Reply STOP to opt out.' },
+    t1: { kind: 'Text', subject: 'See you in an hour', body: () => 'See you in an hour! Your link is in your email.' },
+    noshow: { subject: 'Sorry we missed you', body: () => 'Life happens. Grab a new time whenever you are ready.', cta: 'Pick a new time', act: () => go('book') },
+    offer: { subject: 'Your spot in Strong Mom, Strong Home', body: () => 'It was good talking with you, ' + first() + '. Pay $200 once, or $66.67 today and two more payments two weeks apart.', cta: 'Enroll', act: () => go('enroll') },
+    qs: { subject: 'Any questions before you decide?', body: () => 'You need a mat and a chair. If you miss a week, we pick up where you left off.', cta: 'Enroll', act: () => go('enroll') },
+    last: { subject: '15% off until tomorrow', body: () => 'The full payment is $170 for the next 24 hours. This is my last email about it.', cta: 'Use my 15% off', act: () => go('enroll') },
+    in: { subject: "You're in", body: () => 'Welcome, ' + first() + '! Join the group, fill in the health form and pick your workout days.' },
+    fail: { subject: "Your card didn't go through", body: () => 'Nothing was charged. You can update your card with the button.', cta: 'Try again', act: () => go('enroll') },
+    pay: { subject: 'Payment received, thank you', body: () => 'We received your $66.67 payment.' },
+    done: { subject: 'Six weeks. How do you feel?', body: () => 'Tell me what worked and what did not. If you have a minute, an honest review helps other moms decide.' }
+  },
+  actions: [
+    { label: 'A DM arrives: "How much is it?"', show: () => !paid, run: () => { addTag('source:instagram'); if (!crm.stage) setStage('Engaged'); log('S1', 'Bot replied with the price and offered a free call'); } },
+    { label: 'She came to the call: send the offer', show: () => crm.stage === 'Call booked', run: offer },
+    { label: 'She missed the call', show: () => crm.stage === 'Call booked', run: () => {
+      stopGroup('call', 'the call was missed'); setStage('Engaged'); addTag('status:no-show');
+      later(15, 'rescue', 'S5', 'rebook message', () => send('S5', 'noshow'));
+      later(DAY, 'rescue', 'S5', 'second rebook message', () => send('S5', 'noshow'));
+      later(2 * DAY, 'rescue', 'S5', 'alert Ashley', () => log('S5', 'Task for Ashley: send a personal message')); } }
+  ],
+  chips: ['How much is it?', "I don't have time", 'I hurt my knee'],
+  botHello: "Hi! I'm Ashley's automated assistant. Are you after the free 7-day plan, or do you want to know about the program?",
+  bot: [
+    { match: /pregnan|injur|pain|hurt|knee|back|doctor|condition|surgery|eating|starv|purg/i, handoff: true, answer: 'Thank you for telling me. I should not advise on that, so I am passing you to Ashley. Please check with your doctor before you start.' },
+    { match: /refund|cancel|angry|person|human/i, handoff: true, answer: 'I have asked Ashley to reply to you herself.' },
+    { match: /price|cost|much|pay/i, answer: 'The six-week program is $200, or 3 payments of $66.67. A free call with Ashley is the easiest way to see if it fits.' },
+    { match: /time|busy|long/i, answer: 'Sessions are short and can be split in two. The free plan starts at about ten minutes a day.' },
+    { match: /lose|weight|kg|pounds|result/i, answer: 'We do not promise a number. The program builds strength and a routine you can keep. Ashley can talk through your goal on a free call.' },
+    { match: /plan|free|guide/i, answer: 'The plan is on the first page. Add your name and email and it is yours.' },
+    { match: /gym|equip|need/i, answer: 'A mat and a chair. That is it.' }
+  ],
+  botFallback: { handoff: true, answer: 'Good question. I will let Ashley answer that one.' },
+  onView: v => { if (v === 'book') { showSlots(); $('b-name').value ||= crm.contact.name || ''; $('b-email').value ||= crm.contact.email || ''; } if (v === 'enroll') { if (paid) return go('welcome'); showPrice(); } }
+};
+
+$('lead').onsubmit = e => {
+  e.preventDefault();
+  crm.contact = { name: $('g-name').value.trim(), email: $('g-email').value.trim() };
+  $('sent-text').textContent = 'The plan is on its way to ' + crm.contact.email + '. Not there in five minutes? Look in spam.';
+  go('sent');
+  if (crm.tags.includes('source:guide')) return;       // do not start the emails twice
+  addTag('source:guide'); setStage('New lead'); send('S2', 'e1');
+  [[2, 'e2'], [4, 'e3'], [6, 'e4'], [10, 'e5']].forEach(([d, key]) => later(d * DAY, 'nurture', 'S2', 'day ' + d + ' email', () => send('S2', key)));
+};
+function showSlots() {
+  slots = []; picked = null; const day = new Date(Date.now() + crm.clock * 60000); let html = '';
+  for (let n = 0; n < 3;) {
+    day.setDate(day.getDate() + 1);
+    if (day.getDay() % 6 === 0) continue;               // skip Saturday and Sunday
+    n++;
+    html += '<div><b>' + day.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }) + '</b>' + [9, 13, 20].map(h => {
+      const t = new Date(day); t.setHours(h, 0, 0, 0); slots.push(t);
+      return '<button type="button" aria-pressed="false" data-slot="' + (slots.length - 1) + '">' + t.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + '</button>';
+    }).join('') + '</div>';
+  }
+  $('slots').innerHTML = html;
+}
+$('slots').onclick = e => {
+  const b = e.target.closest('[data-slot]'); if (!b) return;
+  picked = slots[b.dataset.slot]; $('b-msg').textContent = '';
+  $('slots').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+};
+$('bookform').onsubmit = e => {
+  e.preventDefault();
+  if (!picked) { $('b-msg').textContent = 'Choose a time first.'; return; }
+  crm.contact = { name: $('b-name').value.trim(), email: $('b-email').value.trim(), phone: $('b-phone').value.trim(), goal: $('b-goal').value };
+  const sms = $('b-sms').checked && crm.contact.phone, mins = (picked - Date.now()) / 60000 - crm.clock;
+  slotText = picked.toLocaleString('en-US', { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  ['nurture', 'rescue', 'call', 'close'].forEach(g => stopGroup(g, 'a call was booked'));
+  setStage('Call booked'); addTag('goal:' + crm.contact.goal.toLowerCase().replaceAll(' ', '-')); send('S3', 'e6');
+  if (sms) addTag('status:text-ok'); else log('S3', 'No text consent, so reminders go by email only');
+  if (sms && mins > DAY) later(mins - DAY, 'call', 'S3', '24-hour text', () => send('S3', 't24'));
+  if (mins > 120) later(mins - 120, 'call', 'S3', '2-hour email', () => send('S3', 'e7'));
+  if (sms && mins > 60) later(mins - 60, 'call', 'S3', '1-hour text', () => send('S3', 't1'));
+  $('booked-text').textContent = 'Ashley will see you on ' + slotText + '.'; go('booked');
+};
+function offer() {
+  stopGroup('call', 'the call is done'); setStage('Call done'); setStage('Offer sent'); send('S4', 'offer');
+  later(2 * DAY, 'close', 'S4', 'questions email', () => send('S4', 'qs'));
+  later(4 * DAY, 'close', 'S4', '24-hour coupon email', () => { couponEnds = Date.now() + DAY * 60000; couponClock = crm.clock + DAY; send('S4', 'last'); showPrice(); });
+  later(6 * DAY, 'close', 'S4', 'close the deal as lost', () => { setStage('Lost'); log('S4', 'No more sales emails for this contact'); });
+}
+// The countdown compares two real times, so refreshing the numbers can never add extra minutes
+function showPrice() {
+  const on = couponOn(); $('offer').hidden = !on;
+  if (on) { const s = Math.floor((couponEnds - Date.now()) / 1000), two = n => String(n).padStart(2, '0'); $('timer').textContent = two(Math.floor(s / 3600)) + ':' + two(Math.floor(s / 60) % 60) + ':' + two(s % 60); }
+  $('full-label').textContent = on ? '$170 once, reduced from $200' : '$200 once';
+  $('enroll-btn').textContent = 'Pay ' + ($('p-three').checked ? '$66.67' : money(fullPrice()));
+}
+setInterval(showPrice, 1000);
+$('p-full').onchange = $('p-three').onchange = showPrice;
+$('enrollform').onsubmit = e => {
+  e.preventDefault(); const three = $('p-three').checked;
+  if ($('k-no').checked) { $('k-msg').textContent = 'The card was declined and nothing was charged. Choose the other test card to continue.'; addTag('status:payment-failed'); send('S8', 'fail'); return; }
+  $('k-msg').textContent = '';
+  log('PAY', 'Payment received: ' + (three ? '$66.67, 1 of 3' : money(fullPrice())));
+  paid = true; crm.tags = crm.tags.filter(t => t !== 'status:payment-failed');
+  ['close', 'nurture', 'rescue', 'call'].forEach(g => stopGroup(g, 'she enrolled'));
+  setStage('Enrolled'); addTag('status:member'); send('S6', 'in');
+  if (three) [14, 28].forEach((d, i) => later(d * DAY, 'plan', 'PAY', 'payment ' + (i + 2) + ' of 3', () => { log('PAY', 'Payment received: $66.67, ' + (i + 2) + ' of 3'); send('PAY', 'pay'); }));
+  later(42 * DAY, 'plan', 'S7', 'feedback email', () => send('S7', 'done')); go('welcome');
+};
+start();
+}
+</script>
+<script type="module">
+// If the page updates while someone is typing, put their text back
+const hot = self.claude?.hot, boxes = () => [...document.querySelectorAll('input[id]:not([type=radio]):not([type=checkbox])')];
+hot?.snapshot?.(() => boxes().filter(b => b.value).map(b => [b.id, b.value]));
+hot?.ready?.(saved => { if (Array.isArray(saved)) for (const [id, v] of saved) { const b = document.getElementById(id); if (b && !b.value) b.value = v; } });
+</script>
+</body></html>

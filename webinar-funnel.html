@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Late Shift webinar funnel</title><meta name="claude:search" content="A working sample webinar funnel for a made-up class that teaches night-shift workers to cook a week of meals in one afternoon. Visitors register, attend or miss the live class, watch the replay before it ends and buy the course. A back-end panel shows reminders, replay emails and tags. Night kitchen illustration in plum, tomato and butter yellow.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Karla:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#fff6dc;--ink:#2b1230;--hot:#d6322b;--on:#fff;--focus:#2b1230;--bad:#a3122f;--disp:Chango,Impact,sans-serif;--w:400;--body:Karla,system-ui,sans-serif;--r:8px}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+:root{color-scheme:light}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip;padding-bottom:140px}
+h1,h2,h3{font-family:var(--disp);font-weight:var(--w);line-height:1.08;margin:0 0 .5em;text-wrap:balance}h1{font-size:clamp(34px,6.4vw,58px)}h2{font-size:clamp(27px,4vw,40px)}h3{font-size:21px}
+p{margin:0 0 1em;max-width:62ch}svg{display:block}.band{padding:clamp(36px,6vw,76px) max(5vw,18px)}.in{max-width:1120px;margin:auto}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:clamp(24px,5vw,60px);align-items:start}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px max(5vw,18px)}.top b{font:var(--w) 23px var(--disp)}
+button,.btn{font:600 16px var(--body);min-height:46px;padding:10px 20px;border:0;border-radius:var(--r);background:var(--hot);color:var(--on);cursor:pointer}button:hover{filter:brightness(1.08)}button.quiet{background:transparent;color:inherit;text-decoration:underline;text-underline-offset:4px;padding-inline:6px}:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+label{display:block;font-weight:600;margin:0 0 14px}input:not([type=checkbox]):not([type=radio]),select{display:block;width:100%;font:16px var(--body);min-height:48px;margin-top:5px;padding:10px 13px;border:1.5px solid var(--ink);border-radius:var(--r);background:#fff;color:#1b1b1b}label.row{display:flex;gap:12px;align-items:flex-start;font-weight:400}label.row input{width:22px;height:22px;flex:none;margin:2px 0;accent-color:var(--hot)}
+.err{color:var(--bad);font-weight:600}.sum{list-style:none;margin:0 0 18px;padding:0}.sum li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}.sum li:last-child{font-weight:700;font-size:20px;border:0}
+.note{font-size:14px;margin:0;max-width:none}footer.band{padding-block:34px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>.night{background:#2b1230;color:#fff6dc}.night .band{padding-bottom:10px}.night p{font-size:19px}.night svg{width:100%;height:auto;min-height:290px}h1{font-size:clamp(30px,5.4vw,50px)}.night :focus-visible{outline-color:#ffd564}.clock{font:400 clamp(28px,5vw,44px) var(--disp);font-variant-numeric:tabular-nums;color:#ffd564}.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}.steps li{display:grid;grid-template-columns:78px 1fr;gap:14px}.screen{background:#2b1230;color:#fff6dc;padding:26px;border-radius:12px}</style>
+<header class="top night"><b>Late Shift</b><button class="quiet" type="button" data-go="register">Save a seat</button></header>
+<main data-view="register">
+<section class="night"><div class="band"><div class="in two"><div><h1>Dinner is already made. You just got home at 3 a.m.</h1><p>A free live class for people who work nights: cook five real meals in one afternoon, so the drive-through stops winning.</p><p>Next class: <b id="when1"></b></p></div><form id="reg" style="background:#fff6dc;color:#2b1230;padding:24px;border-radius:12px"><label>First name<input id="w-name" required autocomplete="given-name"></label><label>Email<input id="w-email" type="email" required autocomplete="email"></label><button>Save my seat</button><p class="note" style="margin-top:12px;font-size:14px">Four emails about the class, then up to three about the course.</p></form></div></div>
+<svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A kitchen at night with a pot on the stove, meal boxes and an open fridge">
+<path fill="#44204b" d="M0 60h1200v250H0z"/><path fill="#371a3d" d="M0 60h1200v14H0z"/><path fill="#17233f" d="M420 86h240v150H420z"/><circle cx="600" cy="126" r="24" fill="#ffd564"/><circle cx="590" cy="120" r="21" fill="#17233f"/><path fill="#0e1830" d="M420 200h40v-34h34v44h30v-60h38v52h40v-26h58v60H420z"/><path fill="#ffd564" d="M470 178h7v8h-7zM536 164h7v8h-7zM552 184h7v8h-7zM620 196h7v8h-7z"/><path fill="none" stroke="#fff6dc" stroke-width="9" d="M420 86h240v150H420zM540 86v150"/>
+<path fill="#d6322b" d="M60 74h190v252H60z"/><path fill="#a3221d" d="M222 74h28v252h-28z"/><path stroke="#7d1713" stroke-width="5" d="M60 162h190"/><path stroke="#fff6dc" stroke-width="8" stroke-linecap="round" d="M82 104v36M82 184v58"/><path fill="#ffd564" d="M150 194h50v40h-50z"/><path stroke="#2b1230" stroke-width="3" d="M158 206h34M158 216h26"/>
+<path fill="#fff6dc" d="M290 296h910v20H290z"/><path fill="#6a3470" d="M300 316h900v64H300z"/><path stroke="#44204b" stroke-width="5" d="M500 316v64M700 316v64M900 316v64"/>
+<path fill="#22262f" d="M740 284h210v14H740z"/><path fill="#f08a24" d="M776 206h140v80H776z"/><path fill="#c86a10" d="M880 206h36v80h-36z"/><path fill="#ffb35c" d="M764 194h164v16H764z"/><path stroke="#22262f" stroke-width="10" stroke-linecap="round" d="M760 232h14M918 232h14M846 192v-12"/><g fill="none" stroke="#fff6dc" stroke-width="6" stroke-linecap="round" opacity=".75"><path d="M806 170q-16-20 0-40t0-40M846 164q-16-20 0-40t0-40M886 170q-16-20 0-40t0-40"/></g>
+<g><path fill="#ffd564" d="M340 262h96v34h-96zM340 224h96v34h-96z"/><path fill="#6fb35f" d="M350 230h34v22h-34zM390 268h36v22h-36z"/><path fill="#d6322b" d="M390 230h36v22h-36zM350 268h34v22h-34z"/><path fill="#fff" d="M334 256h108v6H334zM334 218h108v6H334z"/><path fill="#ffd564" d="M456 262h96v34h-96z"/><path fill="#f08a24" d="M466 268h76v22h-76z"/><path fill="#fff" d="M450 256h108v6H450z"/></g>
+<path fill="#c98a4b" d="M1000 280h150v16h-150z"/><path fill="#d6322b" d="M1030 262a16 16 0 1 1 32 0v18h-32z"/><path fill="#6fb35f" d="M1080 280q4-34 34-36 6 26-10 36z"/></svg></section>
+<section class="band"><div class="in two"><div><h2>What we cook in 60 minutes</h2><p>You watch it happen live, with one pot, one tray and a cheap knife. Questions are open the whole time.</p></div><ul class="steps"><li><b>0 min</b><span>A shopping list that costs less than two takeaways</span></li><li><b>10 min</b><span>One tray, three dinners</span></li><li><b>30 min</b><span>The pot that feeds two shifts</span></li><li><b>45 min</b><span>Packing it so Thursday still tastes like Sunday</span></li><li><b>55 min</b><span>Your questions, and how the full course works</span></li></ul></div></section></main>
+<main data-view="seat" hidden class="band"><div class="in two"><div><h1>Your seat is saved.</h1><p id="seat-text"></p><p>Put it in your calendar now, before the shift starts.</p><button type="button" id="cal">Copy the date</button> <span id="cal-ok" role="status"></span></div><div class="screen"><p>Class starts in</p><p class="clock" id="count" role="timer"></p><p style="margin:0">Press Skip in the bar below to run the reminders. When it's class time, choose if you showed up.</p></div></div></main>
+<main data-view="live" hidden class="night"><div class="band" style="min-height:80vh"><div class="in"><h1>We're live. Turn on your stove.</h1><p>This is where the live class plays. In this demo, pick what the viewer does next.</p><button type="button" id="stay">Stay until the offer</button> <button type="button" id="leave" class="quiet">Leave early</button></div></div></main>
+<main data-view="replay" hidden class="night"><div class="band" style="min-height:80vh"><div class="in"><h1 id="rep-title">Watch the class again</h1><p id="rep-text"></p><button type="button" data-go="course" id="rep-btn">See the full course</button></div></div></main>
+<main data-view="course" hidden class="band"><div class="in two"><div><h1>Five Meals, One Afternoon</h1><p>The full course: six short lessons, 30 recipes and a shopping list for each week.</p><ul class="steps"><li><b>Lesson 1</b><span>Set up a small kitchen</span></li><li><b>Lesson 2</b><span>The tray method</span></li><li><b>Lesson 3</b><span>The pot method</span></li><li><b>Lesson 4</b><span>Storing food safely</span></li><li><b>Lesson 5</b><span>Eating around a night shift</span></li><li><b>Lesson 6</b><span>Your own four-week plan</span></li></ul></div><form id="buy" class="screen"><p id="deal"></p><p class="clock" id="cprice"></p><fieldset style="border:0;padding:0;margin:0 0 14px"><legend style="font-weight:600;margin-bottom:8px">Test card</legend><label class="row"><input id="w-ok" type="radio" name="wcard" checked><span>Card that works</span></label><label class="row"><input id="w-no" type="radio" name="wcard"><span>Card that gets declined</span></label></fieldset><button>Get the course</button><p id="w-msg" role="alert" style="margin:12px 0 0;color:#ffd564;font-weight:600"></p></form></div></main>
+<main data-view="owned" hidden class="band"><div class="in"><h1>Lesson 1 is open.</h1><p>Start with the shopping list. You can cook on your next day off.</p><button type="button" data-go="register">Back to the first page</button></div></main>
+<footer class="night"><div class="band" style="padding-block:34px"><p class="note" style="font-size:14px">Sample funnel for a made-up class, built by Raf Inocentes. No class is running and no payment is taken.</p></div><p style="margin:14px 0 0"><a href="index.html#work" style="color:inherit">Back to my portfolio</a></p></footer>
+
+<style>
+#be{position:fixed;inset:auto 0 0;z-index:9;background:#16181d;color:#f3f3f0;font:15px/1.45 var(--body);max-height:86vh;display:flex;flex-direction:column}
+.bar{display:flex;gap:10px;align-items:center;padding:10px max(4vw,14px)}.bar p{flex:1;margin:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:none}
+#be button{font-size:14px;min-height:44px;padding:8px 14px;background:#f3f3f0;color:#16181d;border-radius:6px;white-space:nowrap}#be #be-skip{background:#ffd34d}#be #be-skip:disabled{background:#3a3d45;color:#c4c6cc;cursor:default;filter:none}
+#be-body{overflow:auto;padding:4px max(4vw,14px) 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:24px}#be h3{font:600 17px var(--body);margin:14px 0 8px}
+#be-stages,#be-log{list-style:none;margin:0;padding:0}#be-stages{display:flex;flex-wrap:wrap;gap:6px}#be-stages li{padding:5px 10px;border-radius:5px;background:#2a2d35}#be-stages [aria-current]{background:#ffd34d;color:#16181d;font-weight:700}
+#be-tags span{display:inline-block;margin:0 6px 6px 0;padding:3px 9px;border:1px solid #6d717c;border-radius:5px}#be-acts{display:flex;flex-wrap:wrap;gap:8px}
+#be-log li{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:8px 0;border-top:1px solid #343741}#be-log b{color:#ffd34d}#be small{display:block;color:#b9bcc5;font-size:13px;font-weight:400}
+#be details{border-top:1px solid #343741;padding:8px 0}#be summary{cursor:pointer;font-weight:600;min-height:44px}#be details p{margin:10px 0}
+#chat-open{position:fixed;right:16px;bottom:82px;z-index:7;box-shadow:0 3px 12px #0004}#chat{position:fixed;right:16px;bottom:140px;z-index:8;width:min(350px,calc(100vw - 32px));max-height:min(480px,calc(100vh - 170px));background:#fff;color:#1b1b1b;border-radius:14px;box-shadow:0 10px 40px #0006;padding:14px;display:flex;flex-direction:column;gap:10px}
+#chat header{display:flex;justify-content:space-between;align-items:center;font-weight:700}#chat header button{background:none;color:#1b1b1b;padding:4px 8px}#chat-log{overflow:auto;min-height:90px;display:flex;flex-direction:column;gap:8px}#chat-log p{margin:0;padding:9px 12px;border-radius:12px;background:#ececec;font-size:15px;max-width:88%}#chat-log .me{align-self:flex-end;background:#1b1b1b;color:#fff}
+#chat-chips{display:flex;flex-wrap:wrap;gap:6px}#chat-chips button{font-size:14px;min-height:44px;padding:6px 11px;background:#ececec;color:#1b1b1b}#chat-form{display:flex;gap:8px}#chat-form input{margin:0;flex:1}
+@media(max-width:560px){.bar p{display:none}.bar button{flex:1}}
+</style>
+<button id="chat-open" type="button">Ask a question</button>
+<section id="chat" hidden aria-label="Chat"><header>Late Shift helper<button id="chat-close" type="button">Close</button></header><div id="chat-log" aria-live="polite"></div><div id="chat-chips"></div><form id="chat-form"><input id="chat-text" aria-label="Your question" placeholder="Type a question" autocomplete="off"><button>Send</button></form></section>
+<aside id="be" aria-label="Back end"><div class="bar"><p id="be-last"></p><button id="be-skip" type="button"></button><button id="be-open" type="button" aria-expanded="false">See back end</button></div>
+<div id="be-body" hidden><div><h3>Pipeline</h3><ul id="be-stages"></ul><h3>Contact tags</h3><div id="be-tags"></div><h3>What the owner can do</h3><div id="be-acts"></div><h3>Clock</h3><p><span id="be-clock"></span>. <span id="be-next"></span>.</p><p class="note">Demo only. No real email, text or payment is sent.</p></div><div><h3>Messages sent</h3><div id="be-inbox"></div></div><div><h3>Automation log</h3><ul id="be-log"></ul></div></div></aside>
+<script>
+{
+// ENGINE: a small pretend CRM that all three funnels share.
+// Nothing leaves this page. No email, text or payment is real.
+
+const $ = id => document.getElementById(id);          // short way to find an element
+const DAY = 1440;                                      // minutes in one day
+const crm = { clock: 0, stage: '', tags: [], log: [], inbox: [], queue: [], contact: {} };
+
+// Turn typed text into safe text before it joins the page
+const safe = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// Work in cents, so 0.1 + 0.2 never goes wrong
+const money = cents => '$' + (cents / 100).toFixed(cents % 100 ? 2 : 0);
+
+// "Day 2, 3h" style clock
+function when(mins) {
+  const d = Math.floor(mins / DAY), h = Math.floor(mins % DAY / 60), m = Math.floor(mins % 60);
+  return 'Day ' + d + (h ? ', ' + h + 'h' : '') + (m ? ' ' + m + 'm' : '');
+}
+function span(mins) {
+  if (mins < 60) return Math.round(mins) + ' min';
+  if (mins < DAY) return Math.round(mins / 60) + ' h';
+  const d = Math.round(mins / DAY);
+  return d + (d === 1 ? ' day' : ' days');
+}
+
+function log(flow, text) { crm.log.unshift({ at: crm.clock, flow, text }); draw(); }
+function setStage(name) { if (crm.stage !== name) { crm.stage = name; log('CRM', 'Deal moved to ' + name); } }
+function addTag(tag) { if (!crm.tags.includes(tag)) { crm.tags.push(tag); draw(); } }
+
+// Send a pretend message. FUNNEL.mail holds the copy; the text is a function so it can use the contact's name.
+function send(flow, key) {
+  const m = FUNNEL.mail[key];
+  crm.inbox.unshift({ at: crm.clock, kind: m.kind || 'Email', to: m.to || 'Customer', subject: m.subject, body: m.body(), cta: m.cta, act: m.act });
+  log(flow, (m.kind || 'Email') + ' sent' + (m.to ? ' to ' + m.to : '') + ': ' + m.subject);
+}
+
+// Put a step in the waiting line. group lets us cancel a whole sequence later.
+function later(mins, group, flow, label, run) {
+  crm.queue.push({ at: crm.clock + mins, group, flow, label, run });
+  crm.queue.sort((a, b) => a.at - b.at);
+  draw();
+}
+function stopGroup(group, why) {
+  const before = crm.queue.length;
+  crm.queue = crm.queue.filter(q => q.group !== group);
+  const n = before - crm.queue.length;
+  if (n) log('STOP', n + (n === 1 ? ' waiting step' : ' waiting steps') + ' cancelled: ' + why);
+}
+// Jump the clock to the next waiting step and run it
+function skipAhead() {
+  const next = crm.queue.shift();
+  if (!next) return;
+  crm.clock = Math.max(crm.clock, next.at);
+  next.run();
+  draw();
+}
+
+// Show one page of the funnel and hide the others
+function go(view) {
+  document.querySelectorAll('[data-view]').forEach(v => v.hidden = v.dataset.view !== view);
+  window.scrollTo(0, 0);
+  if (FUNNEL.onView) FUNNEL.onView(view);
+}
+
+// ---- The back-end panel ----
+function draw() {
+  if (!$('be-last')) return;
+  const next = crm.queue[0], last = crm.log[0];
+  $('be-last').textContent = last ? last.text : 'Waiting for the first lead';
+  $('be-skip').disabled = !next;
+  $('be-skip').textContent = next ? 'Skip ' + span(next.at - crm.clock) : 'Nothing waiting';
+  $('be-next').textContent = next ? 'Next: ' + next.label : 'No steps are waiting';
+  $('be-clock').textContent = when(crm.clock);
+  $('be-stages').innerHTML = FUNNEL.stages.map(s => '<li' + (s === crm.stage ? ' aria-current="step"' : '') + '>' + safe(s) + '</li>').join('');
+  $('be-tags').innerHTML = crm.tags.map(t => '<span>' + safe(t) + '</span>').join('') || 'No tags yet';
+  $('be-log').innerHTML = crm.log.slice(0, 40).map(l => '<li><b>' + safe(l.flow) + '</b><span>' + safe(l.text) + '<small>' + when(l.at) + '</small></span></li>').join('') || '<li><span>Use the funnel and each step shows up here.</span></li>';
+  $('be-inbox').innerHTML = crm.inbox.map((m, i) => '<details' + (i ? '' : ' open') + '><summary>' + safe(m.subject) + '<small>' + safe(m.kind) + ' to ' + safe(m.to) + ', ' + when(m.at) + '</small></summary><p>' + safe(m.body).replace(/\n/g, '<br>') + '</p>' + (m.cta ? '<button type="button" data-mail="' + i + '">' + safe(m.cta) + '</button>' : '') + '</details>').join('') || '<p>No messages yet.</p>';
+  const acts = (FUNNEL.actions || []).filter(a => a.show());
+  $('be-acts').innerHTML = acts.map(a => '<button type="button" data-act="' + FUNNEL.actions.indexOf(a) + '">' + safe(a.label) + '</button>').join('') || 'Nothing for the owner to do right now.';
+}
+function openPanel(open) {
+  $('be').classList.toggle('open', open);
+  $('be-body').hidden = !open;
+  $('be-open').textContent = open ? 'Close' : 'See back end';
+  $('be-open').setAttribute('aria-expanded', open);
+}
+
+// ---- The chat helper: matches keywords, so it can never invent an answer ----
+function say(who, text) {
+  const p = document.createElement('p');
+  p.className = who; p.textContent = text;
+  $('chat-log').append(p);
+  $('chat-log').scrollTop = 1e6;
+}
+function ask(text) {
+  say('me', text);
+  const hit = FUNNEL.bot.find(b => b.match.test(text)) || FUNNEL.botFallback;
+  say('bot', hit.answer);
+  log('BOT', hit.handoff ? 'Chat passed to a person, task due in 15 minutes' : 'Bot answered a question');
+  if (hit.handoff) addTag('status:needs-human');
+}
+
+// ---- Wire everything up ----
+document.addEventListener('click', e => {
+  const b = e.target.closest('button,a');
+  if (!b) return;
+  if (b.dataset.go) { e.preventDefault(); go(b.dataset.go); }
+  if (b.dataset.mail) { const m = crm.inbox[b.dataset.mail]; openPanel(false); m.act(); }
+  if (b.dataset.act) { FUNNEL.actions[b.dataset.act].run(); draw(); }
+  if (b.dataset.ask) ask(b.dataset.ask);
+});
+function start() {
+  $('be-open').onclick = () => openPanel($('be-body').hidden);
+  $('be-skip').onclick = skipAhead;
+  $('chat-open').onclick = () => { const c = $('chat'); c.hidden = !c.hidden; if (!$('chat-log').children.length) say('bot', FUNNEL.botHello); };
+  $('chat-close').onclick = () => $('chat').hidden = true;
+  $('chat-form').onsubmit = e => { e.preventDefault(); const v = $('chat-text').value.trim(); if (v) ask(v); $('chat-text').value = ''; };
+  $('chat-chips').innerHTML = FUNNEL.chips.map(c => '<button type="button" data-ask="' + safe(c) + '">' + safe(c) + '</button>').join('');
+  draw();
+}
+
+// WEBINAR FUNNEL
+// The class is always the next Wednesday at 4 p.m. that is at least two days away.
+const classDate = new Date();
+do classDate.setDate(classDate.getDate() + 1); while (classDate.getDay() !== 3 || classDate - Date.now() < 2 * DAY * 60000);
+classDate.setHours(16, 0, 0, 0);
+const dateText = classDate.toLocaleString('en-US', { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+let replayEnds = 0, bought = false;
+const first = () => crm.contact.name || 'there';
+const replayOpen = () => crm.clock < replayEnds;
+const price = () => replayOpen() ? 4900 : 7900;       // $49 until the replay ends, then $79
+
+const FUNNEL = {
+  stages: ['Registered', 'Attended', 'Missed it', 'Watched replay', 'Bought', 'Not now'],
+  mail: {
+    saved: { subject: 'Your seat for Wednesday', body: () => 'Hi ' + first() + ', you are in. The class is on ' + dateText + '.\n\nReply with the shift you work. We plan the meals around it.' },
+    d1: { subject: 'Buy these nine things', body: () => 'The class is tomorrow. Here is the short shopping list if you want to cook along. Watching is fine too.' },
+    h1: { subject: 'One hour. Clear one counter', body: () => 'We start in an hour. That is all the prep you need.', cta: 'Join the class', act: () => go('live') },
+    now: { subject: 'We are live', body: () => 'The stove is on. Come in.', cta: 'Join the class', act: () => go('live') },
+    replayA: { subject: 'The replay, and the tray recipe', body: () => 'Thanks for cooking with us. The replay is open for 48 hours and the course is $49 until it ends.', cta: 'Watch the replay', act: () => go('replay') },
+    replayB: { subject: 'You slept. Good.', body: () => 'You missed the class, so here it is. The replay is open for 48 hours.', cta: 'Watch the replay', act: () => go('replay') },
+    faq: { subject: '"My kitchen is one burner"', body: () => 'Then use the tray meals. Four of the six lessons work with one burner or just an oven.', cta: 'See the course', act: () => go('course') },
+    end: { subject: 'The replay ends in 3 hours', body: () => 'After that the course is $79. This is our last email about it.', cta: 'See the course', act: () => go('course') },
+    paid: { subject: 'Lesson 1 is open', body: () => 'Welcome, ' + first() + '. Start with the shopping list and cook on your next day off.' },
+    failed: { subject: "Your card didn't go through", body: () => 'Nothing was charged. Your price is held until the replay ends.', cta: 'Try again', act: () => go('course') },
+    check: { subject: 'What did you cook first?', body: () => 'Send us a photo, even the ugly one. If you are stuck, reply and we will help.' }
+  },
+  actions: [
+    { label: 'Class time: they show up', show: () => crm.stage === 'Registered', run: () => { stopGroup('remind', 'they joined'); jump(); openPanel(false); go('live'); } },
+    { label: 'Class time: they miss it', show: () => crm.stage === 'Registered', run: () => { stopGroup('remind', 'the class is over'); jump(); setStage('Missed it'); addTag('webinar:missed'); after('replayB'); } }
+  ],
+  chips: ['Is it really free?', 'Will there be a replay?', 'I have a food allergy'],
+  botHello: 'Hi! I am the automated helper for Late Shift. Ask me about the class or the course.',
+  bot: [
+    { match: /allerg|diabet|medical|pregnan|diet|doctor/i, handoff: true, answer: 'I should not advise on that. I have asked a person to send you the full ingredient lists. Please check with your doctor about your diet.' },
+    { match: /refund|cancel|person|human/i, handoff: true, answer: 'I have passed this to a person. They will reply by email.' },
+    { match: /free|cost|price|much/i, answer: 'The class is free. The course is $49 while the replay is open, then $79.' },
+    { match: /replay|record|miss/i, answer: 'Yes. Everyone who registers gets the replay for 48 hours after the class.' },
+    { match: /when|time|date/i, answer: 'The next class is on ' + dateText + ', in your time zone.' },
+    { match: /equip|kitchen|need|burner/i, answer: 'One pot, one tray and a knife. You can also just watch.' }
+  ],
+  botFallback: { handoff: true, answer: 'I do not know that one. I have asked a person to reply.' },
+  onView: v => { if (v === 'course') { if (bought) return go('owned'); showPrice(); }
+    if (v === 'replay') { const open = replayOpen(); $('rep-title').textContent = open ? 'Watch the class again' : 'This replay has ended.'; $('rep-text').textContent = open ? 'The replay plays here. It closes ' + span(replayEnds - crm.clock) + ' from now.' : 'The course is still open at $79.';
+      if (open && !bought && crm.stage !== 'Watched replay') { setStage('Watched replay'); addTag('webinar:replay'); } } }
+};
+const minsToClass = () => (classDate - Date.now()) / 60000 - crm.clock;
+function jump() { crm.clock += Math.max(0, minsToClass()); }
+$('when1').textContent = dateText;
+$('reg').onsubmit = e => {
+  e.preventDefault();
+  crm.contact = { name: $('w-name').value.trim(), email: $('w-email').value.trim() };
+  $('seat-text').textContent = 'See you on ' + dateText + ', ' + first() + '.'; go('seat');
+  if (crm.stage) return;                               // already registered, so no second set of emails
+  setStage('Registered'); addTag('source:webinar-page'); send('W1', 'saved');
+  const m = minsToClass();
+  later(m - DAY, 'remind', 'W2', 'shopping list email', () => send('W2', 'd1'));
+  later(m - 60, 'remind', 'W2', 'one-hour reminder', () => send('W2', 'h1'));
+  later(m, 'remind', 'W2', '"we are live" email', () => send('W2', 'now'));
+};
+$('cal').onclick = () => {
+  const done = t => $('cal-ok').textContent = t;
+  try { navigator.clipboard.writeText('Late Shift class, ' + dateText).then(() => done('Copied.'), () => done('Copying is blocked here.')); } catch { done('Copying is blocked here.'); }
+};
+// Everyone gets the replay. The first email depends on whether they came.
+function after(key) {
+  replayEnds = crm.clock + 60 + 2 * DAY;
+  later(60, 'sell', 'W3', 'replay email', () => send('W3', key));
+  later(DAY, 'sell', 'W4', 'common question email', () => send('W4', 'faq'));
+  later(60 + 2 * DAY - 180, 'sell', 'W4', 'replay ending email', () => send('W4', 'end'));
+  later(60 + 2 * DAY + 1, 'sell', 'W4', 'offer ends', () => { log('W4', 'Replay closed. Course price is now $79'); setStage('Not now'); });
+}
+$('stay').onclick = () => { joined('webinar:stayed'); go('course'); };
+$('leave').onclick = () => { joined('webinar:left-early'); go('replay'); };
+function joined(tag) { stopGroup('remind', 'they joined'); if (!replayEnds) { jump(); setStage('Attended'); after('replayA'); } addTag('webinar:attended'); addTag(tag); }
+function showPrice() { $('cprice').textContent = money(price()); $('deal').textContent = replayOpen() ? 'Class price. It goes to $79 when the replay ends in ' + span(replayEnds - crm.clock) + '.' : 'Full price'; }
+$('buy').onsubmit = e => {
+  e.preventDefault(); showPrice();
+  if ($('w-no').checked) { $('w-msg').textContent = 'The card was declined and nothing was charged. Choose the other test card to continue.'; addTag('status:payment-failed'); send('PAY', 'failed'); return; }
+  $('w-msg').textContent = ''; bought = true; crm.tags = crm.tags.filter(t => t !== 'status:payment-failed');
+  log('PAY', 'Payment received: ' + money(price())); stopGroup('sell', 'they bought the course'); stopGroup('remind', 'they bought the course');
+  setStage('Bought'); addTag('product:course'); send('W5', 'paid');
+  later(7 * DAY, 'care', 'W6', 'first-week check-in', () => send('W6', 'check')); go('owned');
+};
+setInterval(() => { const s = Math.max(0, Math.floor(minsToClass() * 60)); $('count').textContent = s ? Math.floor(s / 86400) + 'd ' + Math.floor(s / 3600) % 24 + 'h ' + Math.floor(s / 60) % 60 + 'm' : 'Now'; }, 500);
+start();
+}
+</script>
+<script type="module">
+// If the page updates while someone is typing, put their text back
+const hot = self.claude?.hot, boxes = () => [...document.querySelectorAll('input[id]:not([type=radio]):not([type=checkbox])')];
+hot?.snapshot?.(() => boxes().filter(b => b.value).map(b => [b.id, b.value]));
+hot?.ready?.(saved => { if (Array.isArray(saved)) for (const [id, v] of saved) { const b = document.getElementById(id); if (b && !b.value) b.value = v; } });
+</script>
+</body></html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holt and Fern funnel</title><meta name="claude:search" content="A working sample lead funnel for a made-up real estate agency. Buyers answer five questions, get a lead score, then book a viewing or get a guide, and sellers can pay for a home walkthrough. A back-end panel shows the pipeline, alerts, reminders and emails. Sky blue and white house illustration, real estate funnel demo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Rokkitt:wght@700&display=swap">
+<style>
+:root{--bg:#fff;--ink:#17302b;--hot:#c0392b;--on:#fff;--focus:#17302b;--bad:#a11d1d;--disp:Rokkitt,Rockwell,serif;--w:700;--body:"Public Sans",system-ui,sans-serif;--r:4px}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+:root{color-scheme:light}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip;padding-bottom:140px}
+h1,h2,h3{font-family:var(--disp);font-weight:var(--w);line-height:1.08;margin:0 0 .5em;text-wrap:balance}h1{font-size:clamp(34px,6.4vw,58px)}h2{font-size:clamp(27px,4vw,40px)}h3{font-size:21px}
+p{margin:0 0 1em;max-width:62ch}svg{display:block}.band{padding:clamp(36px,6vw,76px) max(5vw,18px)}.in{max-width:1120px;margin:auto}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:clamp(24px,5vw,60px);align-items:start}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px max(5vw,18px)}.top b{font:var(--w) 23px var(--disp)}
+button,.btn{font:600 16px var(--body);min-height:46px;padding:10px 20px;border:0;border-radius:var(--r);background:var(--hot);color:var(--on);cursor:pointer}button:hover{filter:brightness(1.08)}button.quiet{background:transparent;color:inherit;text-decoration:underline;text-underline-offset:4px;padding-inline:6px}:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+label{display:block;font-weight:600;margin:0 0 14px}input:not([type=checkbox]):not([type=radio]),select{display:block;width:100%;font:16px var(--body);min-height:48px;margin-top:5px;padding:10px 13px;border:1.5px solid var(--ink);border-radius:var(--r);background:#fff;color:#1b1b1b}label.row{display:flex;gap:12px;align-items:flex-start;font-weight:400}label.row input{width:22px;height:22px;flex:none;margin:2px 0;accent-color:var(--hot)}
+.err{color:var(--bad);font-weight:600}.sum{list-style:none;margin:0 0 18px;padding:0}.sum li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}.sum li:last-child{font-weight:700;font-size:20px;border:0}
+.note{font-size:14px;margin:0;max-width:none}footer.band{padding-block:34px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>.sky{background:#9bd8de}.sky .band{padding-bottom:10px}.sky p{font-size:19px}.sky svg{width:100%;height:auto;min-height:290px}.pick{display:grid;gap:10px;max-width:520px}.pick button{background:#fff;color:var(--ink);border:2px solid var(--ink);text-align:left}.pick button:hover{background:#ffe27a}.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.days div{display:grid;gap:8px;align-content:start}.days button{background:#17302b;color:#fff}.meter{height:18px;background:#d9eeee;margin:6px 0 20px}.meter i{display:block;height:100%;background:var(--hot)}</style>
+<header class="top sky"><b>Holt &amp; Fern</b><span><button class="quiet" type="button" data-go="home">Buy</button><button class="quiet" type="button" data-go="sell">Sell</button></span></header>
+<main data-view="home">
+<section class="sky"><div class="band"><div class="in"><h1>Tell us the street you keep driving down.</h1><p>Five quick questions. If something fits, Maren can show you homes this week.</p><button type="button" data-go="quiz">Find my home</button></div></div>
+<svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A white wooden house with a red door, a porch and ferns">
+<path fill="#c9ecee" d="M90 120q30-44 78-20 40-40 84 0 60-4 60 36H60q0-20 30-16zM880 80q30-40 74-16 44-34 80 6 54 0 54 34H850q0-22 30-24z"/><path fill="#6fa89a" d="M0 250q200-90 420-30t420-20 360 30v190H0z"/><path fill="#3f7d62" d="M0 340q300-50 620-24t580-10v114H0z"/>
+<path fill="#17302b" d="M392 176L600 60l208 116v18H392z"/><path fill="#fff" d="M420 190L600 92l180 98v168H420z"/><path fill="#d8e6e6" d="M690 142l90 48v168h-90z"/><path stroke="#b9cccc" stroke-width="2" d="M420 206h360M420 222h360M420 238h360M420 254h360M420 270h360M420 286h360M420 302h360M420 318h360M420 334h360"/>
+<path fill="#c0392b" d="M568 256h64v102h-64z"/><path fill="#97281d" d="M612 256h20v102h-20z"/><circle cx="621" cy="310" r="4" fill="#ffe27a"/><g fill="#ffe27a" stroke="#17302b" stroke-width="7"><path d="M456 252h72v66h-72zM672 252h72v66h-72zM574 136h52v52h-52z"/></g><path stroke="#17302b" stroke-width="5" d="M492 252v66M456 285h72M708 252v66M672 285h72M600 136v52"/>
+<path fill="#17302b" d="M400 226h400v14H400zM386 356h428v16H386z"/><path fill="#fff" stroke="#b9cccc" stroke-width="2" d="M410 240h14v116h-14zM544 240h12v116h-12zM646 240h12v116h-12zM776 240h14v116h-14z"/><path fill="#d9cdb4" d="M560 372h80l50 48H510z"/>
+<path stroke="#6b4a2f" stroke-width="22" d="M950 380q8-90-6-170"/><circle cx="944" cy="150" r="88" fill="#3f7d62"/><circle cx="910" cy="122" r="52" fill="#5d9a78"/><g fill="none" stroke="#1f5a43" stroke-width="7" stroke-linecap="round"><path d="M330 400q-10-60-60-78M330 400q4-70-14-102M330 400q18-60 62-76M850 400q-10-54-52-70M850 400q6-62 0-96M850 400q20-54 62-62"/></g><path stroke="#17302b" stroke-width="8" d="M206 400V262"/><path fill="#c0392b" d="M150 270h112v66H150z"/><text x="206" y="312" fill="#fff" font-family="Rokkitt,Rockwell,serif" font-weight="700" font-size="27" text-anchor="middle">For sale</text></svg></section>
+<section class="band"><div class="in two"><div><h2>What happens after you press send</h2><p>You get an answer in seconds, not after the weekend. If you're ready now, Maren gets an alert. If she's on a showing and can't answer in five minutes, a second agent steps in.</p></div><ul class="sum"><li><span>Reply to your answers</span><span>Right away</span></li><li><span>Agent alerted</span><span>Hot leads, right away</span></li><li><span>Second agent alerted</span><span>After 5 minutes</span></li><li><span>Viewing reminders</span><span>24 h and 2 h before</span></li></ul></div></section>
+<section class="band" style="background:#17302b;color:#fff"><div class="in two"><div><h2>Selling first?</h2><p>Book a 60-minute walkthrough. Maren goes room by room and tells you what to fix, what to leave, and what buyers will notice first.</p></div><div><p style="font-size:26px;font-weight:700">$95</p><button type="button" data-go="sell">See the walkthrough</button></div></div></section>
+</main>
+<main data-view="quiz" hidden class="band" style="min-height:80vh"><div class="in"><p id="q-count"></p><h1 id="q-title"></h1><div class="pick" id="q-pick"></div>
+<form id="q-form" hidden style="max-width:520px"><label>First name<input id="r-name" required autocomplete="given-name"></label><label>Email<input id="r-email" type="email" required autocomplete="email"></label><label>Phone, if you'd like a call<input id="r-phone" type="tel" autocomplete="tel"></label><label class="row"><input id="r-sms" type="checkbox"><span>I agree to get appointment texts from Holt &amp; Fern Realty. Message and data rates may apply. Reply STOP to opt out.</span></label><button>Show my result</button></form><p style="margin-top:18px"><button type="button" class="quiet" id="q-back">Go back</button></p></div></main>
+<main data-view="hot" hidden class="band"><div class="in"><h1 id="hot-title">Maren can show you homes this week.</h1><p id="hot-text"></p><div id="hot-meter"><p>Your lead score: <b id="hot-score"></b> of 100</p><div class="meter"><i id="hot-bar"></i></div></div><h2 id="hot-sub">Pick a viewing time</h2><div class="days" id="slots"></div></div></main>
+<main data-view="warm" hidden class="band"><div class="in two"><div><h1>You have time. Use it well.</h1><p id="warm-text"></p><p>Your lead score: <b id="warm-score"></b> of 100</p><div class="meter"><i id="warm-bar"></i></div><button type="button" data-go="hot">I'd like to see a home anyway</button></div><div class="sky" style="padding:26px"><h2>The full number</h2><p>Your guide covers the costs that aren't in the listing price:</p><ul><li>Inspection and appraisal</li><li>Closing costs</li><li>Moving, locks and utilities</li><li>The first month of small repairs</li></ul></div></div></main>
+<main data-view="booked" hidden class="band sky" style="min-height:80vh"><div class="in"><h1>See you at the door.</h1><p id="booked-text"></p><p>Wear shoes you don't mind getting dusty. We look at the crawl space too.</p><p>Press Skip in the bar below to run the reminders.</p></div></main>
+<main data-view="sell" hidden class="band"><div class="in two"><div><h1>Sixty minutes, room by room.</h1><p>You get a written list within a day: fix, leave, or don't bother. Yours to keep, whoever you list with.</p><ul class="sum"><li><span>Pre-listing walkthrough</span><span>$95</span></li></ul></div><form id="sell-form" style="background:#d9eeee;padding:26px"><label>First name<input id="s-name" required autocomplete="given-name"></label><label>Email<input id="s-email" type="email" required autocomplete="email"></label><fieldset style="border:0;padding:0;margin:0 0 14px"><legend style="font-weight:600;margin-bottom:8px">Test card</legend><label class="row"><input id="s-ok" type="radio" name="scard" checked><span>Card that works</span></label><label class="row"><input id="s-no" type="radio" name="scard"><span>Card that gets declined</span></label></fieldset><button>Pay $95 and choose a time</button><p id="s-msg" class="err" role="alert" style="margin-top:12px"></p></form></div></main>
+<footer class="band" style="background:#17302b;color:#fff"><p class="note">Sample funnel for a made-up agency, built by Raf Inocentes. No homes are listed and no payment is taken.</p><p style="margin:14px 0 0"><a href="index.html#work" style="color:inherit">Back to my portfolio</a></p></footer>
+
+<style>
+#be{position:fixed;inset:auto 0 0;z-index:9;background:#16181d;color:#f3f3f0;font:15px/1.45 var(--body);max-height:86vh;display:flex;flex-direction:column}
+.bar{display:flex;gap:10px;align-items:center;padding:10px max(4vw,14px)}.bar p{flex:1;margin:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:none}
+#be button{font-size:14px;min-height:44px;padding:8px 14px;background:#f3f3f0;color:#16181d;border-radius:6px;white-space:nowrap}#be #be-skip{background:#ffd34d}#be #be-skip:disabled{background:#3a3d45;color:#c4c6cc;cursor:default;filter:none}
+#be-body{overflow:auto;padding:4px max(4vw,14px) 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:24px}#be h3{font:600 17px var(--body);margin:14px 0 8px}
+#be-stages,#be-log{list-style:none;margin:0;padding:0}#be-stages{display:flex;flex-wrap:wrap;gap:6px}#be-stages li{padding:5px 10px;border-radius:5px;background:#2a2d35}#be-stages [aria-current]{background:#ffd34d;color:#16181d;font-weight:700}
+#be-tags span{display:inline-block;margin:0 6px 6px 0;padding:3px 9px;border:1px solid #6d717c;border-radius:5px}#be-acts{display:flex;flex-wrap:wrap;gap:8px}
+#be-log li{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:8px 0;border-top:1px solid #343741}#be-log b{color:#ffd34d}#be small{display:block;color:#b9bcc5;font-size:13px;font-weight:400}
+#be details{border-top:1px solid #343741;padding:8px 0}#be summary{cursor:pointer;font-weight:600;min-height:44px}#be details p{margin:10px 0}
+#chat-open{position:fixed;right:16px;bottom:82px;z-index:7;box-shadow:0 3px 12px #0004}#chat{position:fixed;right:16px;bottom:140px;z-index:8;width:min(350px,calc(100vw - 32px));max-height:min(480px,calc(100vh - 170px));background:#fff;color:#1b1b1b;border-radius:14px;box-shadow:0 10px 40px #0006;padding:14px;display:flex;flex-direction:column;gap:10px}
+#chat header{display:flex;justify-content:space-between;align-items:center;font-weight:700}#chat header button{background:none;color:#1b1b1b;padding:4px 8px}#chat-log{overflow:auto;min-height:90px;display:flex;flex-direction:column;gap:8px}#chat-log p{margin:0;padding:9px 12px;border-radius:12px;background:#ececec;font-size:15px;max-width:88%}#chat-log .me{align-self:flex-end;background:#1b1b1b;color:#fff}
+#chat-chips{display:flex;flex-wrap:wrap;gap:6px}#chat-chips button{font-size:14px;min-height:44px;padding:6px 11px;background:#ececec;color:#1b1b1b}#chat-form{display:flex;gap:8px}#chat-form input{margin:0;flex:1}
+@media(max-width:560px){.bar p{display:none}.bar button{flex:1}}
+</style>
+<button id="chat-open" type="button">Ask a question</button>
+<section id="chat" hidden aria-label="Chat"><header>Holt &amp; Fern helper<button id="chat-close" type="button">Close</button></header><div id="chat-log" aria-live="polite"></div><div id="chat-chips"></div><form id="chat-form"><input id="chat-text" aria-label="Your question" placeholder="Type a question" autocomplete="off"><button>Send</button></form></section>
+<aside id="be" aria-label="Back end"><div class="bar"><p id="be-last"></p><button id="be-skip" type="button"></button><button id="be-open" type="button" aria-expanded="false">See back end</button></div>
+<div id="be-body" hidden><div><h3>Pipeline</h3><ul id="be-stages"></ul><h3>Contact tags</h3><div id="be-tags"></div><h3>What the owner can do</h3><div id="be-acts"></div><h3>Clock</h3><p><span id="be-clock"></span>. <span id="be-next"></span>.</p><p class="note">Demo only. No real email, text or payment is sent.</p></div><div><h3>Messages sent</h3><div id="be-inbox"></div></div><div><h3>Automation log</h3><ul id="be-log"></ul></div></div></aside>
+<script>
+{
+// ENGINE: a small pretend CRM that all three funnels share.
+// Nothing leaves this page. No email, text or payment is real.
+
+const $ = id => document.getElementById(id);          // short way to find an element
+const DAY = 1440;                                      // minutes in one day
+const crm = { clock: 0, stage: '', tags: [], log: [], inbox: [], queue: [], contact: {} };
+
+// Turn typed text into safe text before it joins the page
+const safe = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// Work in cents, so 0.1 + 0.2 never goes wrong
+const money = cents => '$' + (cents / 100).toFixed(cents % 100 ? 2 : 0);
+
+// "Day 2, 3h" style clock
+function when(mins) {
+  const d = Math.floor(mins / DAY), h = Math.floor(mins % DAY / 60), m = Math.floor(mins % 60);
+  return 'Day ' + d + (h ? ', ' + h + 'h' : '') + (m ? ' ' + m + 'm' : '');
+}
+function span(mins) {
+  if (mins < 60) return Math.round(mins) + ' min';
+  if (mins < DAY) return Math.round(mins / 60) + ' h';
+  const d = Math.round(mins / DAY);
+  return d + (d === 1 ? ' day' : ' days');
+}
+
+function log(flow, text) { crm.log.unshift({ at: crm.clock, flow, text }); draw(); }
+function setStage(name) { if (crm.stage !== name) { crm.stage = name; log('CRM', 'Deal moved to ' + name); } }
+function addTag(tag) { if (!crm.tags.includes(tag)) { crm.tags.push(tag); draw(); } }
+
+// Send a pretend message. FUNNEL.mail holds the copy; the text is a function so it can use the contact's name.
+function send(flow, key) {
+  const m = FUNNEL.mail[key];
+  crm.inbox.unshift({ at: crm.clock, kind: m.kind || 'Email', to: m.to || 'Customer', subject: m.subject, body: m.body(), cta: m.cta, act: m.act });
+  log(flow, (m.kind || 'Email') + ' sent' + (m.to ? ' to ' + m.to : '') + ': ' + m.subject);
+}
+
+// Put a step in the waiting line. group lets us cancel a whole sequence later.
+function later(mins, group, flow, label, run) {
+  crm.queue.push({ at: crm.clock + mins, group, flow, label, run });
+  crm.queue.sort((a, b) => a.at - b.at);
+  draw();
+}
+function stopGroup(group, why) {
+  const before = crm.queue.length;
+  crm.queue = crm.queue.filter(q => q.group !== group);
+  const n = before - crm.queue.length;
+  if (n) log('STOP', n + (n === 1 ? ' waiting step' : ' waiting steps') + ' cancelled: ' + why);
+}
+// Jump the clock to the next waiting step and run it
+function skipAhead() {
+  const next = crm.queue.shift();
+  if (!next) return;
+  crm.clock = Math.max(crm.clock, next.at);
+  next.run();
+  draw();
+}
+
+// Show one page of the funnel and hide the others
+function go(view) {
+  document.querySelectorAll('[data-view]').forEach(v => v.hidden = v.dataset.view !== view);
+  window.scrollTo(0, 0);
+  if (FUNNEL.onView) FUNNEL.onView(view);
+}
+
+// ---- The back-end panel ----
+function draw() {
+  if (!$('be-last')) return;
+  const next = crm.queue[0], last = crm.log[0];
+  $('be-last').textContent = last ? last.text : 'Waiting for the first lead';
+  $('be-skip').disabled = !next;
+  $('be-skip').textContent = next ? 'Skip ' + span(next.at - crm.clock) : 'Nothing waiting';
+  $('be-next').textContent = next ? 'Next: ' + next.label : 'No steps are waiting';
+  $('be-clock').textContent = when(crm.clock);
+  $('be-stages').innerHTML = FUNNEL.stages.map(s => '<li' + (s === crm.stage ? ' aria-current="step"' : '') + '>' + safe(s) + '</li>').join('');
+  $('be-tags').innerHTML = crm.tags.map(t => '<span>' + safe(t) + '</span>').join('') || 'No tags yet';
+  $('be-log').innerHTML = crm.log.slice(0, 40).map(l => '<li><b>' + safe(l.flow) + '</b><span>' + safe(l.text) + '<small>' + when(l.at) + '</small></span></li>').join('') || '<li><span>Use the funnel and each step shows up here.</span></li>';
+  $('be-inbox').innerHTML = crm.inbox.map((m, i) => '<details' + (i ? '' : ' open') + '><summary>' + safe(m.subject) + '<small>' + safe(m.kind) + ' to ' + safe(m.to) + ', ' + when(m.at) + '</small></summary><p>' + safe(m.body).replace(/\n/g, '<br>') + '</p>' + (m.cta ? '<button type="button" data-mail="' + i + '">' + safe(m.cta) + '</button>' : '') + '</details>').join('') || '<p>No messages yet.</p>';
+  const acts = (FUNNEL.actions || []).filter(a => a.show());
+  $('be-acts').innerHTML = acts.map(a => '<button type="button" data-act="' + FUNNEL.actions.indexOf(a) + '">' + safe(a.label) + '</button>').join('') || 'Nothing for the owner to do right now.';
+}
+function openPanel(open) {
+  $('be').classList.toggle('open', open);
+  $('be-body').hidden = !open;
+  $('be-open').textContent = open ? 'Close' : 'See back end';
+  $('be-open').setAttribute('aria-expanded', open);
+}
+
+// ---- The chat helper: matches keywords, so it can never invent an answer ----
+function say(who, text) {
+  const p = document.createElement('p');
+  p.className = who; p.textContent = text;
+  $('chat-log').append(p);
+  $('chat-log').scrollTop = 1e6;
+}
+function ask(text) {
+  say('me', text);
+  const hit = FUNNEL.bot.find(b => b.match.test(text)) || FUNNEL.botFallback;
+  say('bot', hit.answer);
+  log('BOT', hit.handoff ? 'Chat passed to a person, task due in 15 minutes' : 'Bot answered a question');
+  if (hit.handoff) addTag('status:needs-human');
+}
+
+// ---- Wire everything up ----
+document.addEventListener('click', e => {
+  const b = e.target.closest('button,a');
+  if (!b) return;
+  if (b.dataset.go) { e.preventDefault(); go(b.dataset.go); }
+  if (b.dataset.mail) { const m = crm.inbox[b.dataset.mail]; openPanel(false); m.act(); }
+  if (b.dataset.act) { FUNNEL.actions[b.dataset.act].run(); draw(); }
+  if (b.dataset.ask) ask(b.dataset.ask);
+});
+function start() {
+  $('be-open').onclick = () => openPanel($('be-body').hidden);
+  $('be-skip').onclick = skipAhead;
+  $('chat-open').onclick = () => { const c = $('chat'); c.hidden = !c.hidden; if (!$('chat-log').children.length) say('bot', FUNNEL.botHello); };
+  $('chat-close').onclick = () => $('chat').hidden = true;
+  $('chat-form').onsubmit = e => { e.preventDefault(); const v = $('chat-text').value.trim(); if (v) ask(v); $('chat-text').value = ''; };
+  $('chat-chips').innerHTML = FUNNEL.chips.map(c => '<button type="button" data-ask="' + safe(c) + '">' + safe(c) + '</button>').join('');
+  draw();
+}
+
+// REAL ESTATE FUNNEL
+// Each answer is [label, points]. The points add up to a lead score out of 100.
+const QUESTIONS = [
+  { id: 'area', title: 'Where are you looking?', answers: [['North Raleigh', 20], ['Inside the Beltline', 20], ['Cary', 20], ["I'm not sure yet", 0]] },
+  { id: 'budget', title: 'What would you like to spend?', answers: [['Under $350,000', 0], ['$350,000 to $550,000', 0], ['Over $550,000', 0]] },
+  { id: 'timeline', title: 'When do you want to move?', answers: [['Within 3 months', 40], ['In 3 to 6 months', 20], ['Later, or just looking', 0]] },
+  { id: 'loan', title: 'How will you pay for it?', answers: [["Pre-approved or paying cash", 40], ["I'm talking to a lender", 20], ["I haven't started", 0]] }
+];
+const answers = {};
+let step = 0, score = 0, visit = 'viewing', slotText = '';
+const first = () => crm.contact.name || 'there';
+const heat = s => s >= 80 ? 'hot' : s >= 40 ? 'warm' : 'cold';
+
+const FUNNEL = {
+  stages: ['New lead', 'Qualified', 'Viewing booked', 'Viewed', 'Offer made', 'Under contract', 'Closed', 'Nurture'],
+  mail: {
+    got: { subject: "Got it. Here's what happens next", body: () => 'Thanks, ' + first() + '. You are looking in: ' + answers.area + '. I will be the one helping.\n\nIf you want to see something this week, choose a time.\n\nMaren Holt', cta: 'See open times', act: () => go('hot') },
+    alert: { to: 'Maren', kind: 'App alert', subject: 'Hot lead, call now', body: () => first() + ', score ' + score + '. ' + answers.area + ', ' + answers.budget + ', ' + answers.timeline.toLowerCase() + '.' },
+    backup: { to: 'Second agent', kind: 'App alert', subject: 'Maren has not answered. This one is yours', body: () => first() + ' has been waiting 5 minutes.' },
+    guide: { subject: 'The costs people forget', body: () => 'The price on the listing is not the full number. Plan for inspection, appraisal, closing costs, moving and small repairs.', cta: 'Open the guide', act: () => go('warm') },
+    weekly: { subject: 'Three questions to ask at any viewing', body: () => 'How old is the roof? What does heating cost in January? Why are they moving?' },
+    booked: { subject: 'Saturday shoes, not Sunday shoes', body: () => 'You are set for ' + slotText + '. Wear something you do not mind getting dusty.', cta: 'Change my time', act: () => go('hot') },
+    r24: { subject: 'Tomorrow: ' + 'your time with Maren', body: () => 'A quick reminder of your visit: ' + slotText + '. Reply if you need to move it.' },
+    r2: { subject: 'See you in two hours', body: () => 'Park on the street, not the drive. Maren will be at the front door.' },
+    after: { subject: 'So, what did you think?', body: () => 'Tell me one thing you loved and one thing that bothered you. That helps me more than any filter.' },
+    check: { subject: 'Still looking?', body: () => 'Reply YES to keep getting homes, LATER for a note in three months, or STOP and I will close your file.' },
+    paid: { subject: 'Your walkthrough is paid', body: () => 'Thanks, ' + first() + '. We received $95. Do not clean anything special. I need to see it as it is.', cta: 'Choose a time', act: () => { visit = 'walkthrough'; go('hot'); } },
+    failed: { subject: "Your card didn't go through", body: () => 'Nothing was charged. You can try again when you are ready.', cta: 'Try again', act: () => go('sell') },
+    missed: { subject: 'Sorry we missed your call', kind: 'Text', body: () => 'This is the Holt & Fern assistant. Are you calling about buying or selling? Reply STOP to opt out.' }
+  },
+  actions: [
+    { label: 'Maren calls the lead', show: () => crm.queue.some(q => q.group === 'alert'), run: () => { stopGroup('alert', 'Maren called within 5 minutes'); setStage('Qualified'); } },
+    { label: 'Mark the visit as done', show: () => crm.stage === 'Viewing booked', run: () => { stopGroup('visit', 'the visit is done'); done(); } },
+    { label: 'Buyer makes an offer', show: () => crm.stage === 'Viewed', run: () => { stopGroup('quiet', 'an offer was made'); setStage('Offer made'); } },
+    { label: 'Someone calls and nobody answers', show: () => true, run: () => {
+      if (crm.contact.phone && !crm.contact.sms) { log('R6', 'Missed call. No text consent, so a call-back task was created'); return; }
+      send('R6', 'missed'); } }
+  ],
+  chips: ['Can I see a home this week?', 'What is my house worth?', 'Do I need a lender first?'],
+  botHello: 'Hi! I am the automated assistant for Holt & Fern. I can help you book a viewing or answer simple questions.',
+  bot: [
+    { match: /safe|crime|famil|church|race|ethnic|kind of people|who lives|neighbo/i, handoff: true, answer: 'I can help with homes and prices, but I cannot describe who lives in an area. City and school websites have public facts, and Maren can answer questions about the houses.' },
+    { match: /worth|value|apprais/i, handoff: true, answer: 'I cannot put a price on a home. Maren can look at it in person, so I have passed this to her.' },
+    { match: /tax|legal|law|contract|rate|mortgage advice/i, handoff: true, answer: 'That needs a professional, so I will not guess. I have asked Maren to point you to someone.' },
+    { match: /see|view|visit|tour|book|week/i, answer: 'Yes. Press "Find my home", answer the questions and you can pick a time at the end.' },
+    { match: /lender|loan|approv|cash/i, answer: 'You can look without one, but most sellers want a pre-approval letter with an offer.' },
+    { match: /sell|walkthrough|list/i, answer: 'We offer a 60-minute walkthrough for $95. Press "Sell" at the top to see it.' },
+    { match: /person|human|maren|agent/i, handoff: true, answer: 'I have asked Maren to contact you.' }
+  ],
+  botFallback: { handoff: true, answer: 'I am not sure about that one, so I have asked Maren to reply.' },
+  onView: v => { if (v === 'quiz') { visit = 'viewing'; showQuestion(); } if (v === 'hot') showSlots(); }
+};
+
+function showQuestion() {
+  const q = QUESTIONS[step], last = step === QUESTIONS.length;
+  $('q-count').textContent = 'Question ' + (step + 1) + ' of ' + (QUESTIONS.length + 1);
+  $('q-title').textContent = last ? 'Who should Maren ask for?' : q.title;
+  $('q-pick').innerHTML = last ? '' : q.answers.map((a, i) => '<button type="button" data-pick="' + i + '">' + safe(a[0]) + '</button>').join('');
+  $('q-form').hidden = !last; $('q-back').hidden = step === 0;
+}
+$('q-pick').onclick = e => {
+  const b = e.target.closest('[data-pick]'); if (!b) return;
+  const q = QUESTIONS[step], [label, points] = q.answers[b.dataset.pick];
+  answers[q.id] = label; answers[q.id + 'Points'] = points; step++; showQuestion();
+};
+$('q-back').onclick = () => { step--; showQuestion(); };
+$('q-form').onsubmit = e => {
+  e.preventDefault();
+  crm.contact = { name: $('r-name').value.trim(), email: $('r-email').value.trim(), phone: $('r-phone').value.trim(), sms: $('r-sms').checked };
+  // Add the points from every question
+  score = QUESTIONS.reduce((sum, q) => sum + (answers[q.id + 'Points'] || 0), 0);
+  const h = heat(score);
+  ['alert', 'nurture', 'visit', 'quiet'].forEach(g => stopGroup(g, 'new answers came in'));
+  crm.tags = crm.tags.filter(t => !t.startsWith('status:'));
+  setStage('New lead'); addTag('source:home-search'); addTag('status:' + h); if (crm.contact.sms) addTag('status:text-ok');
+  log('R1', 'Lead score is ' + score + ', so this lead is ' + h); send('R1', 'got');
+  $('hot-score').textContent = $('warm-score').textContent = score;
+  $('hot-bar').style.width = $('warm-bar').style.width = score + '%';
+  $('hot-text').textContent = 'Thanks, ' + first() + '. She already has your answers, so you will not have to repeat them.';
+  $('warm-text').textContent = 'Thanks, ' + first() + '. We sent you a guide to read first. One useful email a week, and you can stop them any time.';
+  step = 0; hotPage(false);
+  if (h === 'hot') {
+    send('R2', 'alert');
+    later(5, 'alert', 'R2', 'alert the second agent', () => send('R2', 'backup'));
+    go('hot');
+  } else {
+    setStage('Nurture');
+    later(3 * DAY, 'nurture', 'R3', 'guide email', () => send('R3', 'guide'));
+    later(10 * DAY, 'nurture', 'R3', 'weekly email', () => send('R3', 'weekly'));
+    later(30 * DAY, 'nurture', 'R8', '30-day check-in', () => send('R8', 'check'));
+    go('warm');
+  }
+};
+// Build the next four weekdays, so the calendar is never out of date
+let slots = [];
+function showSlots() {
+  slots = []; const day = new Date(Date.now() + crm.clock * 60000); let html = '';
+  for (let n = 0; n < 4;) {
+    day.setDate(day.getDate() + 1);
+    if (day.getDay() === 0) continue;                 // no viewings on Sunday
+    n++;
+    html += '<div><b>' + day.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }) + '</b>' + [10, 13, 16].map(h => {
+      const t = new Date(day); t.setHours(h, 0, 0, 0); slots.push(t);
+      return '<button type="button" data-slot="' + (slots.length - 1) + '">' + t.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + '</button>';
+    }).join('') + '</div>';
+  }
+  $('slots').innerHTML = html;
+}
+$('slots').onclick = e => {
+  const b = e.target.closest('[data-slot]'); if (!b) return;
+  const t = slots[b.dataset.slot], inMins = (t - Date.now()) / 60000 - crm.clock;
+  slotText = t.toLocaleString('en-US', { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  ['alert', 'nurture', 'visit', 'quiet'].forEach(g => stopGroup(g, 'a visit was booked'));
+  setStage('Viewing booked'); send('R4', 'booked');
+  if (inMins > DAY) later(inMins - DAY, 'visit', 'R4', '24-hour reminder', () => send('R4', 'r24'));
+  if (inMins > 120) later(inMins - 120, 'visit', 'R4', '2-hour reminder', () => send('R4', 'r2'));
+  later(inMins + 60, 'visit', 'R5', 'visit finished', done);
+  $('booked-text').textContent = 'Your ' + visit + ' is on ' + slotText + '.'; go('booked');
+};
+function done() {
+  setStage('Viewed'); send('R5', 'after');
+  later(30 * DAY, 'quiet', 'R8', '30-day check-in', () => { send('R8', 'check'); setStage('Nurture'); });
+}
+$('sell-form').onsubmit = e => {
+  e.preventDefault();
+  crm.contact = { name: $('s-name').value.trim(), email: $('s-email').value.trim() };
+  addTag('source:seller-page');
+  if ($('s-no').checked) { $('s-msg').textContent = 'The card was declined and nothing was charged. Choose the other test card to continue.'; send('PAY', 'failed'); return; }
+  $('s-msg').textContent = ''; setStage('Qualified'); addTag('product:walkthrough');
+  log('PAY', 'Payment received: $95'); send('R7', 'paid'); visit = 'walkthrough';
+  $('hot-text').textContent = 'Payment received, ' + first() + '. Now choose when Maren should come by.';
+  hotPage(true); go('hot');
+};
+// The same calendar page serves buyers and paid sellers, so swap its words
+function hotPage(seller) {
+  $('hot-title').textContent = seller ? 'Your walkthrough is paid.' : 'Maren can show you homes this week.';
+  $('hot-sub').textContent = seller ? 'Pick a time' : 'Pick a viewing time';
+  $('hot-meter').hidden = seller;
+}
+start();
+}
+</script>
+<script type="module">
+// If the page updates while someone is typing, put their text back
+const hot = self.claude?.hot, boxes = () => [...document.querySelectorAll('input[id]:not([type=radio]):not([type=checkbox])')];
+hot?.snapshot?.(() => boxes().filter(b => b.value).map(b => [b.id, b.value]));
+hot?.ready?.(saved => { if (Array.isArray(saved)) for (const [id, v] of saved) { const b = document.getElementById(id); if (b && !b.value) b.value = v; } });
+</script>
+</body></html>

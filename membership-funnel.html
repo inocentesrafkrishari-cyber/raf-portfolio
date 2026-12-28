@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tidebook membership funnel</title><meta name="claude:search" content="A working sample membership funnel for a made-up swimming club that sends weekly sea swim guides. Visitors start a 7-day trial, pick monthly or yearly, get welcome emails, renew, miss a payment, pause or cancel. A back-end panel shows billing, retention and win-back automations. Deep sea blue, foam and buoy orange illustration.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Albert+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#e4f6f3;--ink:#062f4f;--hot:#ff5b1f;--on:#1b0d05;--focus:#062f4f;--bad:#a3122f;--disp:"Climate Crisis",Impact,sans-serif;--w:400;--body:"Albert Sans",system-ui,sans-serif;--r:30px}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+:root{color-scheme:light}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip;padding-bottom:140px}
+h1,h2,h3{font-family:var(--disp);font-weight:var(--w);line-height:1.08;margin:0 0 .5em;text-wrap:balance}h1{font-size:clamp(34px,6.4vw,58px)}h2{font-size:clamp(27px,4vw,40px)}h3{font-size:21px}
+p{margin:0 0 1em;max-width:62ch}svg{display:block}.band{padding:clamp(36px,6vw,76px) max(5vw,18px)}.in{max-width:1120px;margin:auto}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:clamp(24px,5vw,60px);align-items:start}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px max(5vw,18px)}.top b{font:var(--w) 23px var(--disp)}
+button,.btn{font:600 16px var(--body);min-height:46px;padding:10px 20px;border:0;border-radius:var(--r);background:var(--hot);color:var(--on);cursor:pointer}button:hover{filter:brightness(1.08)}button.quiet{background:transparent;color:inherit;text-decoration:underline;text-underline-offset:4px;padding-inline:6px}:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+label{display:block;font-weight:600;margin:0 0 14px}input:not([type=checkbox]):not([type=radio]),select{display:block;width:100%;font:16px var(--body);min-height:48px;margin-top:5px;padding:10px 13px;border:1.5px solid var(--ink);border-radius:var(--r);background:#fff;color:#1b1b1b}label.row{display:flex;gap:12px;align-items:flex-start;font-weight:400}label.row input{width:22px;height:22px;flex:none;margin:2px 0;accent-color:var(--hot)}
+.err{color:var(--bad);font-weight:600}.sum{list-style:none;margin:0 0 18px;padding:0}.sum li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}.sum li:last-child{font-weight:700;font-size:20px;border:0}
+.note{font-size:14px;margin:0;max-width:none}footer.band{padding-block:34px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>.sea{background:#0c6aa6;color:#fff}.sea .band{padding-bottom:10px}.sea p{font-size:19px}.sea svg{width:100%;height:auto;min-height:290px}h1{font-size:clamp(28px,5vw,46px);line-height:1.15}h2{font-size:clamp(23px,3.4vw,32px);line-height:1.2}h3{font-family:var(--body);font-weight:700}.sea :focus-visible{outline-color:#fff}input:not([type=checkbox]):not([type=radio]){border-radius:12px}.plan{border:2px solid var(--ink);border-radius:18px;padding:18px;margin-bottom:12px}.plan:has(:checked){background:#ffd9b8}.big{font-size:26px;font-weight:700;margin:0}.dash{background:#fff;border-radius:22px;padding:26px}.dash button{margin:0 8px 10px 0}</style>
+<header class="top sea"><b>Tidebook</b><button class="quiet" type="button" data-go="account">My account</button></header>
+<main data-view="home">
+<section class="sea"><div class="band"><div class="in"><h1>The water is cold. Bring a friend.</h1><p>Every Friday, one sea swim worth getting up for: tides, parking, what to wear and where to find hot tea after.</p><button type="button" data-go="join">Try it free for 7 days</button></div></div>
+<svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Two swimmers in orange caps beside a buoy, with a lighthouse on the shore">
+<path fill="#58b4d8" d="M0 40h1200v170H0z"/><circle cx="250" cy="120" r="52" fill="#ffe9a8"/><path fill="#fff" opacity=".85" d="M470 90q24-34 62-16 34-30 68 2 44-2 44 26H448q0-12 22-12z"/><path fill="#3b7f86" d="M820 210q70-80 170-84t210 40v60H820z"/><path fill="#fff" d="M1000 40h46l12 104h-70z"/><path fill="#ff5b1f" d="M997 66h52l3 24h-58zM991 112h64l3 24h-70z"/><path fill="#062f4f" d="M994 18h58v24h-58z"/><path fill="#ffe9a8" d="M1006 22h34v16h-34z"/><path fill="#062f4f" d="M988 18l35-20 35 20z"/>
+<path fill="#0f83bd" d="M0 200q75-24 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0v180H0z"/><path fill="#0c6aa6" d="M0 262q75-24 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0v120H0z"/>
+<path fill="#ff5b1f" d="M640 180h64l20 82H620z"/><path fill="#c93f0c" d="M684 180h20l20 82h-30z"/><path fill="#fff" d="M633 208h78l5 20h-88z"/><path stroke="#062f4f" stroke-width="7" d="M672 180v-34"/><circle cx="672" cy="142" r="11" fill="#ffe9a8"/>
+<g><path fill="#e8b48e" d="M332 236q0-40 38-40t38 40v26h-76z"/><path fill="#ff5b1f" d="M328 224q4-46 42-46t42 46z"/><path fill="none" stroke="#062f4f" stroke-width="7" d="M340 236h26M376 236h26M366 236h10"/><path fill="none" stroke="#e8b48e" stroke-width="17" stroke-linecap="round" d="M420 266q40-60 82-20"/><path fill="#8f5a3a" d="M470 292q0-38 36-38t36 38v24h-72z"/><path fill="#ffe9a8" d="M466 280q4-44 40-44t40 44z"/><path fill="none" stroke="#062f4f" stroke-width="7" d="M478 292h24M512 292h24M502 292h10"/></g>
+<path fill="#063f6b" d="M0 318q75-24 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0v70H0z"/><g fill="none" stroke="#bfe9f2" stroke-width="6" stroke-linecap="round"><path d="M300 274q40-12 80 0M580 276q90-16 180 0M150 240q34-10 68 0M900 292q50-14 100 0M700 344q50-14 100 0"/></g></svg></section>
+<section class="band"><div class="in two"><div><h2>What lands on Friday</h2><p>One page you can read while the kettle boils. If the sea looks bad that weekend, we say stay home.</p></div><ul class="sum"><li><span>One swim spot</span><span>Every week</span></li><li><span>Tide and wind notes</span><span>For that weekend</span></li><li><span>Beginner group swim</span><span>Monthly</span></li><li><span>Past guides</span><span>All of them</span></li><li><span>Leaving</span><span>Two clicks</span></li></ul></div></section></main>
+<main data-view="join" hidden class="band"><div class="in two"><div><h1>Seven days free</h1><p>We email you two days before the trial ends, so the first payment is never a surprise.</p></div><form id="trial"><label>First name<input id="m-name" required autocomplete="given-name"></label><label>Email<input id="m-email" type="email" required autocomplete="email"></label><label class="row plan"><input id="m-month" type="radio" name="mp" checked><span><b class="big">$9 a month</b><br>Leave whenever you like</span></label><label class="row plan"><input id="m-year" type="radio" name="mp"><span><b class="big">$84 a year</b><br>Works out at $7 a month</span></label><button>Start my free week</button></form></div></main>
+<main data-view="account" hidden class="band"><div class="in"><h1 id="a-title">Hello</h1><div class="two"><div class="dash"><h3>Your membership</h3><ul class="sum" id="a-list"></ul><div id="a-btns"><button type="button" id="a-pause">Skip a month</button><button type="button" class="quiet" id="a-cancel">Cancel</button></div><button type="button" id="a-fix" hidden>Update my card</button><button type="button" id="a-back" hidden data-go="join">Start again</button><p id="a-msg" role="status" style="margin:10px 0 0"></p></div><div class="dash" style="background:#0c6aa6;color:#fff"><h3>This Friday</h3><p>High tide is at breakfast, the wind is behind you and the café opens at eight. Wear boots for the pebbles.</p><p class="note">Sample guide. Always check local tide and safety information before you swim.</p></div></div></div></main>
+<main data-view="leave" hidden class="band"><div class="in"><h1>What made you decide?</h1><p>Pick one. Your answer won't stop you from leaving.</p><div id="why" style="display:grid;gap:10px;max-width:480px"><button type="button" data-why="too cold">It's too cold right now</button><button type="button" data-why="price">It costs too much</button><button type="button" data-why="not used">I'm not using it</button></div><div id="save" hidden style="margin-top:24px"><p id="save-text" style="font-weight:600"></p><button type="button" id="save-yes"></button> <button type="button" class="quiet" id="save-no">No thanks, cancel now</button></div></div></main>
+<footer class="sea"><div class="band" style="padding-block:34px"><p class="note" style="font-size:14px">Sample funnel for a made-up club, built by Raf Inocentes. No payment is taken.</p></div><p style="margin:14px 0 0"><a href="index.html#work" style="color:inherit">Back to my portfolio</a></p></footer>
+
+<style>
+#be{position:fixed;inset:auto 0 0;z-index:9;background:#16181d;color:#f3f3f0;font:15px/1.45 var(--body);max-height:86vh;display:flex;flex-direction:column}
+.bar{display:flex;gap:10px;align-items:center;padding:10px max(4vw,14px)}.bar p{flex:1;margin:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:none}
+#be button{font-size:14px;min-height:44px;padding:8px 14px;background:#f3f3f0;color:#16181d;border-radius:6px;white-space:nowrap}#be #be-skip{background:#ffd34d}#be #be-skip:disabled{background:#3a3d45;color:#c4c6cc;cursor:default;filter:none}
+#be-body{overflow:auto;padding:4px max(4vw,14px) 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:24px}#be h3{font:600 17px var(--body);margin:14px 0 8px}
+#be-stages,#be-log{list-style:none;margin:0;padding:0}#be-stages{display:flex;flex-wrap:wrap;gap:6px}#be-stages li{padding:5px 10px;border-radius:5px;background:#2a2d35}#be-stages [aria-current]{background:#ffd34d;color:#16181d;font-weight:700}
+#be-tags span{display:inline-block;margin:0 6px 6px 0;padding:3px 9px;border:1px solid #6d717c;border-radius:5px}#be-acts{display:flex;flex-wrap:wrap;gap:8px}
+#be-log li{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:8px 0;border-top:1px solid #343741}#be-log b{color:#ffd34d}#be small{display:block;color:#b9bcc5;font-size:13px;font-weight:400}
+#be details{border-top:1px solid #343741;padding:8px 0}#be summary{cursor:pointer;font-weight:600;min-height:44px}#be details p{margin:10px 0}
+#chat-open{position:fixed;right:16px;bottom:82px;z-index:7;box-shadow:0 3px 12px #0004}#chat{position:fixed;right:16px;bottom:140px;z-index:8;width:min(350px,calc(100vw - 32px));max-height:min(480px,calc(100vh - 170px));background:#fff;color:#1b1b1b;border-radius:14px;box-shadow:0 10px 40px #0006;padding:14px;display:flex;flex-direction:column;gap:10px}
+#chat header{display:flex;justify-content:space-between;align-items:center;font-weight:700}#chat header button{background:none;color:#1b1b1b;padding:4px 8px}#chat-log{overflow:auto;min-height:90px;display:flex;flex-direction:column;gap:8px}#chat-log p{margin:0;padding:9px 12px;border-radius:12px;background:#ececec;font-size:15px;max-width:88%}#chat-log .me{align-self:flex-end;background:#1b1b1b;color:#fff}
+#chat-chips{display:flex;flex-wrap:wrap;gap:6px}#chat-chips button{font-size:14px;min-height:44px;padding:6px 11px;background:#ececec;color:#1b1b1b}#chat-form{display:flex;gap:8px}#chat-form input{margin:0;flex:1}
+@media(max-width:560px){.bar p{display:none}.bar button{flex:1}}
+</style>
+<button id="chat-open" type="button">Ask a question</button>
+<section id="chat" hidden aria-label="Chat"><header>Tidebook helper<button id="chat-close" type="button">Close</button></header><div id="chat-log" aria-live="polite"></div><div id="chat-chips"></div><form id="chat-form"><input id="chat-text" aria-label="Your question" placeholder="Type a question" autocomplete="off"><button>Send</button></form></section>
+<aside id="be" aria-label="Back end"><div class="bar"><p id="be-last"></p><button id="be-skip" type="button"></button><button id="be-open" type="button" aria-expanded="false">See back end</button></div>
+<div id="be-body" hidden><div><h3>Pipeline</h3><ul id="be-stages"></ul><h3>Contact tags</h3><div id="be-tags"></div><h3>What the owner can do</h3><div id="be-acts"></div><h3>Clock</h3><p><span id="be-clock"></span>. <span id="be-next"></span>.</p><p class="note">Demo only. No real email, text or payment is sent.</p></div><div><h3>Messages sent</h3><div id="be-inbox"></div></div><div><h3>Automation log</h3><ul id="be-log"></ul></div></div></aside>
+<script>
+{
+// ENGINE: a small pretend CRM that all three funnels share.
+// Nothing leaves this page. No email, text or payment is real.
+
+const $ = id => document.getElementById(id);          // short way to find an element
+const DAY = 1440;                                      // minutes in one day
+const crm = { clock: 0, stage: '', tags: [], log: [], inbox: [], queue: [], contact: {} };
+
+// Turn typed text into safe text before it joins the page
+const safe = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// Work in cents, so 0.1 + 0.2 never goes wrong
+const money = cents => '$' + (cents / 100).toFixed(cents % 100 ? 2 : 0);
+
+// "Day 2, 3h" style clock
+function when(mins) {
+  const d = Math.floor(mins / DAY), h = Math.floor(mins % DAY / 60), m = Math.floor(mins % 60);
+  return 'Day ' + d + (h ? ', ' + h + 'h' : '') + (m ? ' ' + m + 'm' : '');
+}
+function span(mins) {
+  if (mins < 60) return Math.round(mins) + ' min';
+  if (mins < DAY) return Math.round(mins / 60) + ' h';
+  const d = Math.round(mins / DAY);
+  return d + (d === 1 ? ' day' : ' days');
+}
+
+function log(flow, text) { crm.log.unshift({ at: crm.clock, flow, text }); draw(); }
+function setStage(name) { if (crm.stage !== name) { crm.stage = name; log('CRM', 'Deal moved to ' + name); } }
+function addTag(tag) { if (!crm.tags.includes(tag)) { crm.tags.push(tag); draw(); } }
+
+// Send a pretend message. FUNNEL.mail holds the copy; the text is a function so it can use the contact's name.
+function send(flow, key) {
+  const m = FUNNEL.mail[key];
+  crm.inbox.unshift({ at: crm.clock, kind: m.kind || 'Email', to: m.to || 'Customer', subject: m.subject, body: m.body(), cta: m.cta, act: m.act });
+  log(flow, (m.kind || 'Email') + ' sent' + (m.to ? ' to ' + m.to : '') + ': ' + m.subject);
+}
+
+// Put a step in the waiting line. group lets us cancel a whole sequence later.
+function later(mins, group, flow, label, run) {
+  crm.queue.push({ at: crm.clock + mins, group, flow, label, run });
+  crm.queue.sort((a, b) => a.at - b.at);
+  draw();
+}
+function stopGroup(group, why) {
+  const before = crm.queue.length;
+  crm.queue = crm.queue.filter(q => q.group !== group);
+  const n = before - crm.queue.length;
+  if (n) log('STOP', n + (n === 1 ? ' waiting step' : ' waiting steps') + ' cancelled: ' + why);
+}
+// Jump the clock to the next waiting step and run it
+function skipAhead() {
+  const next = crm.queue.shift();
+  if (!next) return;
+  crm.clock = Math.max(crm.clock, next.at);
+  next.run();
+  draw();
+}
+
+// Show one page of the funnel and hide the others
+function go(view) {
+  document.querySelectorAll('[data-view]').forEach(v => v.hidden = v.dataset.view !== view);
+  window.scrollTo(0, 0);
+  if (FUNNEL.onView) FUNNEL.onView(view);
+}
+
+// ---- The back-end panel ----
+function draw() {
+  if (!$('be-last')) return;
+  const next = crm.queue[0], last = crm.log[0];
+  $('be-last').textContent = last ? last.text : 'Waiting for the first lead';
+  $('be-skip').disabled = !next;
+  $('be-skip').textContent = next ? 'Skip ' + span(next.at - crm.clock) : 'Nothing waiting';
+  $('be-next').textContent = next ? 'Next: ' + next.label : 'No steps are waiting';
+  $('be-clock').textContent = when(crm.clock);
+  $('be-stages').innerHTML = FUNNEL.stages.map(s => '<li' + (s === crm.stage ? ' aria-current="step"' : '') + '>' + safe(s) + '</li>').join('');
+  $('be-tags').innerHTML = crm.tags.map(t => '<span>' + safe(t) + '</span>').join('') || 'No tags yet';
+  $('be-log').innerHTML = crm.log.slice(0, 40).map(l => '<li><b>' + safe(l.flow) + '</b><span>' + safe(l.text) + '<small>' + when(l.at) + '</small></span></li>').join('') || '<li><span>Use the funnel and each step shows up here.</span></li>';
+  $('be-inbox').innerHTML = crm.inbox.map((m, i) => '<details' + (i ? '' : ' open') + '><summary>' + safe(m.subject) + '<small>' + safe(m.kind) + ' to ' + safe(m.to) + ', ' + when(m.at) + '</small></summary><p>' + safe(m.body).replace(/\n/g, '<br>') + '</p>' + (m.cta ? '<button type="button" data-mail="' + i + '">' + safe(m.cta) + '</button>' : '') + '</details>').join('') || '<p>No messages yet.</p>';
+  const acts = (FUNNEL.actions || []).filter(a => a.show());
+  $('be-acts').innerHTML = acts.map(a => '<button type="button" data-act="' + FUNNEL.actions.indexOf(a) + '">' + safe(a.label) + '</button>').join('') || 'Nothing for the owner to do right now.';
+}
+function openPanel(open) {
+  $('be').classList.toggle('open', open);
+  $('be-body').hidden = !open;
+  $('be-open').textContent = open ? 'Close' : 'See back end';
+  $('be-open').setAttribute('aria-expanded', open);
+}
+
+// ---- The chat helper: matches keywords, so it can never invent an answer ----
+function say(who, text) {
+  const p = document.createElement('p');
+  p.className = who; p.textContent = text;
+  $('chat-log').append(p);
+  $('chat-log').scrollTop = 1e6;
+}
+function ask(text) {
+  say('me', text);
+  const hit = FUNNEL.bot.find(b => b.match.test(text)) || FUNNEL.botFallback;
+  say('bot', hit.answer);
+  log('BOT', hit.handoff ? 'Chat passed to a person, task due in 15 minutes' : 'Bot answered a question');
+  if (hit.handoff) addTag('status:needs-human');
+}
+
+// ---- Wire everything up ----
+document.addEventListener('click', e => {
+  const b = e.target.closest('button,a');
+  if (!b) return;
+  if (b.dataset.go) { e.preventDefault(); go(b.dataset.go); }
+  if (b.dataset.mail) { const m = crm.inbox[b.dataset.mail]; openPanel(false); m.act(); }
+  if (b.dataset.act) { FUNNEL.actions[b.dataset.act].run(); draw(); }
+  if (b.dataset.ask) ask(b.dataset.ask);
+});
+function start() {
+  $('be-open').onclick = () => openPanel($('be-body').hidden);
+  $('be-skip').onclick = skipAhead;
+  $('chat-open').onclick = () => { const c = $('chat'); c.hidden = !c.hidden; if (!$('chat-log').children.length) say('bot', FUNNEL.botHello); };
+  $('chat-close').onclick = () => $('chat').hidden = true;
+  $('chat-form').onsubmit = e => { e.preventDefault(); const v = $('chat-text').value.trim(); if (v) ask(v); $('chat-text').value = ''; };
+  $('chat-chips').innerHTML = FUNNEL.chips.map(c => '<button type="button" data-ask="' + safe(c) + '">' + safe(c) + '</button>').join('');
+  draw();
+}
+
+// MEMBERSHIP FUNNEL
+// One object holds the member. status is: none, trial, active, late, paused or left.
+const m = { status: 'none', yearly: false, price: 900, paid: 0, nextAt: 0, cardOk: true, halfOff: 0 };
+const first = () => crm.contact.name || 'there';
+const planText = () => m.yearly ? '$84 a year' : m.price === 900 ? '$9 a month' : money(m.price) + ' a month';
+
+const FUNNEL = {
+  stages: ['Trial', 'Active', 'Payment late', 'Paused', 'Cancelled', 'Won back'],
+  mail: {
+    hi: { subject: 'Your first swim is a short one', body: () => 'Hi ' + first() + ', welcome in. Start with the guide called "Knees Only". It takes ten minutes and nobody has to be brave.', cta: 'Open my account', act: () => go('account') },
+    d3: { subject: 'What to do with cold hands', body: () => 'Gloves help. So does getting dressed from the top down. The full list is in your account.', cta: 'Open my account', act: () => go('account') },
+    d5: { subject: 'Your free week ends in two days', body: () => 'You will be charged ' + planText() + ' unless you cancel first. If it is not for you, it takes two clicks.', cta: 'Manage my plan', act: () => go('account') },
+    receipt: { subject: 'Receipt from Tidebook', body: () => 'We received ' + money(m.last || 0) + '. Your next guide is on Friday.' },
+    late1: { subject: 'Your card was declined', body: () => 'It happens. Your access stays on for seven days while you sort it out.', cta: 'Update my card', act: () => go('account') },
+    late2: { subject: 'Your access pauses tomorrow', body: () => 'Update your card and nothing changes. If you meant to leave, you can ignore this.', cta: 'Update my card', act: () => go('account') },
+    late3: { subject: 'We paused your membership', body: () => 'No more charges. Your account is saved if you want to come back.', cta: 'Open my account', act: () => go('account') },
+    pause: { subject: 'See you next month', body: () => 'No charge this month. We start again on the next billing date and email you three days before.' },
+    soon: { subject: 'We start again in three days', body: () => 'Your break is nearly over. Need longer? You can change it in your account.', cta: 'Manage my plan', act: () => go('account') },
+    bye: { subject: 'You are cancelled', body: () => 'No more charges. Thanks for swimming with us, ' + first() + '. The sea is still free.' },
+    back: { subject: 'The water got warmer', body: () => 'It is the easy time of year to start again. Everything you saved is still there.', cta: 'Start again', act: () => go('join') },
+    year: { subject: 'Three months in', body: () => 'You have paid monthly for three months. A yearly plan is $84, which saves you $24 a year.', cta: 'Manage my plan', act: () => go('account') }
+  },
+  actions: [
+    { label: 'Next payment will fail', show: () => ['trial', 'active'].includes(m.status) && m.cardOk, run: () => { m.cardOk = false; log('TEST', 'The next charge will be declined'); } },
+    { label: 'Member opens a guide', show: () => ['trial', 'active'].includes(m.status), run: () => addTag('habit:reads-guides') }
+  ],
+  chips: ['How do I cancel?', 'Can I pause?', "I'm not a strong swimmer"],
+  botHello: 'Hi! I am the automated helper for Tidebook. Ask me about plans, pausing or cancelling.',
+  bot: [
+    { match: /strong|beginner|safe|drown|danger|heart|asthma|pregnan|medical|condition/i, handoff: true, answer: 'Please do not swim alone, and check with your doctor first if you have a health condition. I have asked our swim lead to write to you about beginner sessions.' },
+    { match: /refund|charged|wrong|person|human/i, handoff: true, answer: 'I have passed this to a person who can look at your payments.' },
+    { match: /cancel|leave|stop/i, answer: 'Open "My account" and press Cancel. It takes two clicks and there is no fee.' },
+    { match: /pause|break|skip/i, answer: 'Yes. Open "My account" and press "Skip a month". You will not be charged for it.' },
+    { match: /price|cost|much|plan/i, answer: 'It is $9 a month or $84 a year. The first seven days are free.' }
+  ],
+  botFallback: { handoff: true, answer: 'I am not sure, so I have asked a person to reply.' },
+  onView: v => { if (v === 'account') showAccount(); if (v === 'join' && ['trial', 'active', 'late', 'paused'].includes(m.status)) go('account'); if (v === 'leave') $('save').hidden = true; }
+};
+
+function showAccount() {
+  if (m.status === 'none') return go('join');
+  const words = { trial: 'Free week', active: 'Active', late: 'Payment needed', paused: 'Paused', left: 'Cancelled' };
+  const live = m.status === 'trial' || m.status === 'active';
+  $('a-title').textContent = 'Hello, ' + first();
+  const rows = [['Status', words[m.status]], ['Plan', planText()]];
+  if (live || m.status === 'paused') rows.push([m.status === 'trial' ? 'First payment' : 'Next payment', 'In ' + span(Math.max(0, m.nextAt - crm.clock))]);
+  rows.push(['Paid so far', money(m.paid)]);
+  $('a-list').innerHTML = rows.map(([a, b]) => '<li><span>' + a + '</span><span>' + b + '</span></li>').join('');
+  $('a-btns').hidden = !live; $('a-pause').hidden = m.status !== 'active' || m.yearly;
+  $('a-fix').hidden = m.status !== 'late'; $('a-back').hidden = m.status !== 'left';
+}
+$('trial').onsubmit = e => {
+  e.preventDefault(); const returning = m.status === 'left';
+  crm.contact = { name: $('m-name').value.trim(), email: $('m-email').value.trim() };
+  stopGroup('winback', 'they came back');
+  m.yearly = $('m-year').checked; m.price = m.yearly ? 8400 : 900; m.cardOk = true; m.halfOff = 0; $('a-msg').textContent = '';
+  addTag('source:join-page'); crm.tags = crm.tags.filter(t => !t.startsWith('plan:') && !t.startsWith('left:')); addTag(m.yearly ? 'plan:yearly' : 'plan:monthly');
+  if (returning) { setStage('Won back'); m.status = 'active'; charge(); return go('account'); }   // one free week per person
+  m.status = 'trial'; setStage('Trial'); send('M1', 'hi'); m.nextAt = crm.clock + 7 * DAY;
+  later(3 * DAY, 'trial', 'M1', 'day 3 email', () => send('M1', 'd3'));
+  later(5 * DAY, 'trial', 'M2', 'trial ending notice', () => send('M2', 'd5'));
+  later(7 * DAY, 'bill', 'M3', 'first payment', charge); go('account');
+};
+// Take one payment, then line up the next one
+let months = 0;
+function charge() {
+  if (!m.cardOk) return failed();
+  const amount = m.halfOff ? m.price / 2 : m.price;
+  if (m.halfOff) m.halfOff--;
+  $('a-msg').textContent = ''; m.last = amount; m.paid += amount; m.status = 'active'; months++;
+  if (crm.stage !== 'Won back') setStage('Active');
+  log('PAY', 'Payment received: ' + money(amount)); send('M3', 'receipt');
+  const gap = (m.yearly ? 365 : 30) * DAY; m.nextAt = crm.clock + gap;
+  later(gap, 'bill', 'M3', 'next payment', charge);
+  if (!m.yearly && months === 3) later(60, 'offer', 'M4', 'yearly plan offer', () => send('M4', 'year'));
+  showAccount();
+}
+function failed() {
+  m.status = 'late'; setStage('Payment late'); addTag('status:payment-failed'); send('M5', 'late1');
+  later(6 * DAY, 'rescue', 'M5', 'last card reminder', () => send('M5', 'late2'));
+  later(7 * DAY, 'rescue', 'M5', 'access paused', () => { m.status = 'left'; setStage('Cancelled'); send('M5', 'late3'); winBack(); showAccount(); });
+  showAccount();
+}
+$('a-fix').onclick = () => { m.cardOk = true; crm.tags = crm.tags.filter(t => t !== 'status:payment-failed'); stopGroup('rescue', 'the card was updated'); charge(); $('a-msg').textContent = 'Card updated and payment received.'; };
+$('a-pause').onclick = pause;
+function pause() {
+  stopGroup('bill', 'the member skipped a month'); stopGroup('offer', 'the member skipped a month');
+  const until = Math.max(m.nextAt, crm.clock) + 30 * DAY; m.nextAt = until; m.status = 'paused'; setStage('Paused'); send('M6', 'pause');
+  later(until - crm.clock - 3 * DAY, 'bill', 'M6', 'restart notice', () => send('M6', 'soon'));
+  later(until - crm.clock, 'bill', 'M6', 'membership restarts', charge);
+  $('a-msg').textContent = 'Done. No charge for a month.'; go('account');
+}
+$('a-cancel').onclick = () => go('leave');
+// The offer matches the reason. Someone who is cold gets a break, not a discount.
+$('why').onclick = e => {
+  const b = e.target.closest('[data-why]'); if (!b) return;
+  const why = b.dataset.why, trial = m.status === 'trial'; $('save').dataset.why = why; $('save').hidden = false;
+  const half = why === 'price' && !m.yearly && !trial, canPause = !m.yearly && !trial;
+  $('save').dataset.offer = half ? 'half' : canPause ? 'pause' : 'none';
+  $('save-text').textContent = half ? 'Would half price for the next two months help?' : canPause ? 'You can skip a month and pay nothing. We will email you before it restarts.' : 'No problem. You will not be charged again.';
+  $('save-yes').textContent = half ? 'Yes, half price for two months' : canPause ? 'Skip a month' : 'Keep my membership';
+};
+$('save-yes').onclick = () => {
+  const offer = $('save').dataset.offer; log('M7', 'Member stayed. Reason given: ' + $('save').dataset.why);
+  if (offer === 'half') { m.halfOff = 2; addTag('offer:half-price'); $('a-msg').textContent = 'Your next two payments are $4.50 each.'; }
+  if (offer === 'pause') return pause();
+  go('account');
+};
+$('save-no').onclick = () => {
+  ['bill', 'trial', 'offer', 'rescue'].forEach(g => stopGroup(g, 'the member cancelled'));
+  m.status = 'left'; setStage('Cancelled'); addTag('left:' + $('save').dataset.why.replaceAll(' ', '-')); send('M7', 'bye'); winBack();
+  $('a-msg').textContent = 'Cancelled. You will not be charged again.'; go('account');
+};
+function winBack() { later(60 * DAY, 'winback', 'M8', 'win-back email', () => send('M8', 'back')); }
+start();
+}
+</script>
+<script type="module">
+// If the page updates while someone is typing, put their text back
+const hot = self.claude?.hot, boxes = () => [...document.querySelectorAll('input[id]:not([type=radio]):not([type=checkbox])')];
+hot?.snapshot?.(() => boxes().filter(b => b.value).map(b => [b.id, b.value]));
+hot?.ready?.(saved => { if (Array.isArray(saved)) for (const [id, v] of saved) { const b = document.getElementById(id); if (b && !b.value) b.value = v; } });
+</script>
+</body></html>
