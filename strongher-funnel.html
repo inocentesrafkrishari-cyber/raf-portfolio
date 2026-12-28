@@ -28,7 +28,7 @@ label{display:block;font-weight:600;margin:0 0 14px}input:not([type=checkbox]):n
 <path fill="#1c1b4b" d="M820 246h54l-8-60h-38z"/><path fill="none" stroke="#2c7a54" stroke-width="12" stroke-linecap="round" d="M846 186q-6-70-54-84M848 186q2-86 22-116M850 186q14-54 60-62"/></svg></section>
 <section class="band"><div class="in two"><div><h2>What the week looks like</h2><p>Short on purpose. If a small person interrupts, that counts as your rest.</p></div><ul class="week"><li><b>Day 1</b><span>Squats to a chair, wall push-ups, short plank</span></li><li><b>Day 2</b><span>Walk, any speed, any company</span></li><li><b>Day 3</b><span>Legs and hips on the mat</span></li><li><b>Day 4</b><span>Rest, or stretch before bed</span></li><li><b>Day 5</b><span>Arms and back with a full water bottle</span></li><li><b>Day 6</b><span>Day 1 again, one more round</span></li><li><b>Day 7</b><span>Pick your favourite and repeat it</span></li></ul></div></section>
 </main>
-<main data-view="sent" hidden class="band"><div class="in"><h1>Check your inbox.</h1><p id="sent-text"></p><h2>Want help fitting it into your week?</h2><p>Talk with Coach Ashley for 30 minutes. It's free, and kids in the background are welcome.</p><button type="button" data-go="book">See open times</button></div></main>
+<main data-view="sent" hidden class="band"><div class="in"><h1>Your plan is ready.</h1><p>Seven days, about ten minutes each, with a timer and a tick for every day you finish.</p><p><a class="btn" href="strongher-plan.html" style="display:inline-block;background:var(--hot);color:#fff;border-radius:24px;text-decoration:none">Open my 7-day plan</a></p><p id="sent-text" role="status"></p><h2>Want help fitting it into your week?</h2><p>Talk with Coach Ashley for 30 minutes. It's free, and kids in the background are welcome.</p><button type="button" data-go="book">See open times</button></div></main>
 <main data-view="book" hidden class="band"><div class="in two"><div><h1>Thirty minutes with Ashley</h1><p>You'll talk about your week, your goal and whether the program fits. If it doesn't, she'll tell you.</p><div class="days" id="slots"></div></div><form id="bookform" style="background:#ffe7a0;padding:24px;border-radius:20px"><label>First name<input id="b-name" required autocomplete="given-name"></label><label>Email<input id="b-email" type="email" required autocomplete="email"></label><label>Phone, for reminders<input id="b-phone" type="tel" autocomplete="tel"></label><label>Main goal<select id="b-goal"><option>More energy</option><option>Get stronger</option><option>A routine that lasts</option><option>Lose weight</option></select></label><label class="row"><input id="b-sms" type="checkbox"><span>I agree to get appointment texts from StrongHer Fitness. Message and data rates may apply. Reply STOP to opt out.</span></label><button>Book my call</button><p id="b-msg" class="err" role="alert" style="margin-top:12px"></p></form></div></main>
 <main data-view="booked" hidden class="band room" style="min-height:80vh"><div class="in"><h1>You're booked.</h1><p id="booked-text"></p><p>Think of one thing you'd like to feel different in six weeks. That's all the homework.</p><p>Press Skip below to run the reminders. Then open the back end to choose how the call went.</p></div></main>
 <main data-view="enroll" hidden class="band"><div class="in two"><div><h1>Strong Mom, Strong Home</h1><p>Six weeks of short home workouts with Coach Ashley.</p><ul class="week"><li><b>Week 1</b><span>Find your ten minutes and learn the moves</span></li><li><b>Week 2</b><span>Build the habit, three sessions</span></li><li><b>Week 3</b><span>Stronger legs and hips</span></li><li><b>Week 4</b><span>Stronger back and arms</span></li><li><b>Week 5</b><span>Put it together, four sessions</span></li><li><b>Week 6</b><span>Your own plan for what comes next</span></li></ul><p style="margin-top:22px">You need a mat and a chair. If you're pregnant, injured or have a health condition, ask your doctor first.</p></div>
@@ -187,7 +187,7 @@ const fullPrice = () => couponOn() ? 17000 : 20000;   // $200, or $170 with 15% 
 const FUNNEL = {
   stages: ['New lead', 'Engaged', 'Call booked', 'Call done', 'Offer sent', 'Enrolled', 'Lost'],
   mail: {
-    e1: { subject: 'Your 7-day plan is inside', body: () => 'Hi ' + first() + ',\n\nDay 1 takes about ten minutes. Do it in whatever you are wearing.\n\nI will send a few short notes over the next ten days to help you use it.\n\nAshley', cta: 'Open the plan', act: () => go('guide') },
+    e1: { subject: 'Your 7-day plan is inside', body: () => 'Hi ' + first() + ',\n\nDay 1 takes about ten minutes. Do it in whatever you are wearing.\n\nI will send a few short notes over the next ten days to help you use it.\n\nAshley', cta: 'Open the plan', act: () => go('sent') },
     e2: { subject: 'Before the kids wake up', body: () => 'Tomorrow: 10 squats to a chair, 8 wall push-ups, 20 seconds of plank. Rest and repeat for ten minutes.\n\nReply and tell me the hardest part of working out right now.' },
     e3: { subject: 'She started with one round', body: () => 'A real client story goes here, shared with her permission.', cta: 'Book a free call', act: () => go('book') },
     e4: { subject: '"I don\'t have time"', body: () => 'You are right. An hour at the gym plus the drive is not happening. So the program does not ask for it.', cta: 'Pick a time', act: () => go('book') },
@@ -232,7 +232,7 @@ const FUNNEL = {
 $('lead').onsubmit = e => {
   e.preventDefault();
   crm.contact = { name: $('g-name').value.trim(), email: $('g-email').value.trim() };
-  $('sent-text').textContent = 'The plan is on its way to ' + crm.contact.email + '. Not there in five minutes? Look in spam.';
+  $('sent-text').textContent = 'Nice to meet you, ' + first() + '. Start whenever the house is quiet.';
   go('sent');
   if (crm.tags.includes('source:guide')) return;       // do not start the emails twice
   addTag('source:guide'); setStage('New lead'); send('S2', 'e1');
@@ -297,6 +297,7 @@ $('enrollform').onsubmit = e => {
   later(42 * DAY, 'plan', 'S7', 'feedback email', () => send('S7', 'done')); go('welcome');
 };
 start();
+if (location.hash === '#book') go('book');           // the plan page links straight to the calendar
 }
 </script>
 <script type="module">
@@ -305,4 +306,5 @@ const hot = self.claude?.hot, boxes = () => [...document.querySelectorAll('input
 hot?.snapshot?.(() => boxes().filter(b => b.value).map(b => [b.id, b.value]));
 hot?.ready?.(saved => { if (Array.isArray(saved)) for (const [id, v] of saved) { const b = document.getElementById(id); if (b && !b.value) b.value = v; } });
 </script>
+<script src="live-form.js" data-funnel="strongher" data-form="lead" data-msg="sent-text" data-ok="We also emailed you the link. If you can't find it, look in your spam folder." data-again="You already have the link in your inbox. You can open the plan here too." data-fail="The email didn't go out, but your plan is right here."></script>
 </body></html>
